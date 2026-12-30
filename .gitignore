@@ -1,6 +1,5 @@
-# 依赖与构建产物（可由 package.json 重新安装/构建）
+# 依赖（克隆后执行 npm install 还原；miniprogram_npm 已入库，无需再构建 npm）
 node_modules/
-miniprogram_npm/
 
 # 系统与编辑器
 .DS_Store
