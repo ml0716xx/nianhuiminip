@@ -1,0 +1,644 @@
+.rp-page {
+    min-height: 100vh;
+    padding: 20rpx 24rpx 50rpx;
+    background: #f5f7fa;
+}
+
+.rp-month-bar {
+    display: flex;
+    margin-bottom: 18rpx;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rp-m-arrow {
+    display: flex;
+    width: 56rpx;
+    height: 72rpx;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-chev {
+    width: 16rpx;
+    height: 16rpx;
+    border-bottom: 3rpx solid #8e98a3;
+    border-left: 3rpx solid #8e98a3;
+}
+
+.rp-chev.left { transform: rotate(45deg); }
+.rp-chev.right { transform: rotate(225deg); }
+
+.rp-m-pill {
+    display: flex;
+    flex: 1;
+    height: 78rpx;
+    margin: 0 8rpx;
+    border: 1rpx solid #e6e9ee;
+    border-radius: 16rpx;
+    background: #ffffff;
+    color: #1b2430;
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    font-size: 36rpx;
+    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-cal {
+    position: relative;
+    width: 30rpx;
+    height: 30rpx;
+    margin-left: 14rpx;
+}
+
+.rp-cal-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30rpx;
+    height: 8rpx;
+    border-radius: 4rpx 4rpx 0 0;
+    background: #8e98a3;
+}
+
+.rp-cal-body {
+    position: absolute;
+    top: 6rpx;
+    left: 0;
+    width: 30rpx;
+    height: 24rpx;
+    border: 3rpx solid #8e98a3;
+    border-radius: 4rpx;
+}
+
+.rp-card {
+    margin-bottom: 20rpx;
+    padding: 28rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 4rpx 16rpx rgba(15, 23, 42, 0.03);
+}
+
+.rp-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rp-h1 {
+    color: #1b2430;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.rp-pill {
+    padding: 6rpx 18rpx;
+    border: 1rpx solid #cde9fb;
+    border-radius: 999rpx;
+    background: #eff9ff;
+    color: #4b5563;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.rp-big-row {
+    display: flex;
+    margin-top: 18rpx;
+    align-items: baseline;
+}
+
+.rp-big {
+    color: #16211d;
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    font-size: 92rpx;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1rpx;
+}
+
+.rp-big-u {
+    margin-left: 10rpx;
+    color: #6b7683;
+    font-size: 30rpx;
+}
+
+.rp-kpi2 {
+    display: flex;
+    margin-top: 28rpx;
+}
+
+.rp-kpi2-i {
+    flex: 1;
+}
+
+.rp-kpi2-i + .rp-kpi2-i {
+    padding-left: 20rpx;
+}
+
+.rp-kpi2-top {
+    display: flex;
+    align-items: center;
+}
+
+.rp-l {
+    color: #8e98a3;
+    font-size: 28rpx;
+}
+
+.rp-delta {
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    font-size: 28rpx;
+    font-weight: 700;
+}
+
+.rp-delta.up { color: #e5484d; }
+.rp-delta.down { color: #16a36a; }
+
+.rp-kpi2-top .rp-delta {
+    margin-left: 12rpx;
+}
+
+.rp-kv {
+    display: block;
+    margin-top: 8rpx;
+    color: #1b2430;
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.rp-share-labels {
+    display: flex;
+    margin-top: 26rpx;
+    color: #3f4a56;
+    font-size: 26rpx;
+    font-weight: 600;
+    justify-content: space-between;
+}
+
+.rp-share-bar {
+    display: flex;
+    height: 18rpx;
+    margin-top: 12rpx;
+    border-radius: 999rpx;
+    overflow: hidden;
+}
+
+.rp-share-pv {
+    width: 49.77%;
+    background: #3fc57c;
+}
+
+.rp-share-ess {
+    flex: 1;
+    background: #6c5ce7;
+}
+
+.rp-share-sub {
+    display: flex;
+    margin-top: 10rpx;
+    color: #9aa3ad;
+    font-size: 24rpx;
+    justify-content: space-between;
+}
+
+/* 光伏 / 储能板块 */
+.rp-sec-head {
+    display: flex;
+    margin-bottom: 22rpx;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rp-sec-title {
+    display: flex;
+    color: #1b2430;
+    font-size: 38rpx;
+    font-weight: 700;
+    align-items: center;
+}
+
+.rp-sec-ic {
+    display: flex;
+    width: 72rpx;
+    height: 72rpx;
+    margin-right: 16rpx;
+    border-radius: 18rpx;
+    font-size: 32rpx;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-sec-ic.green {
+    background: #e6f9ef;
+    color: #0f9d63;
+}
+
+.rp-sec-ic.purple {
+    background: #efecff;
+    color: #6c5ce7;
+}
+
+.rp-sec-val {
+    text-align: right;
+}
+
+.rp-sec-tag {
+    display: block;
+    color: #8e98a3;
+    font-size: 26rpx;
+}
+
+.rp-sec-v {
+    display: flex;
+    margin-top: 4rpx;
+    align-items: baseline;
+    justify-content: flex-end;
+}
+
+.rp-sec-n {
+    color: #16211d;
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    font-size: 60rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rp-sec-u {
+    margin-left: 6rpx;
+    color: #6b7683;
+    font-size: 26rpx;
+}
+
+.rp-subcard {
+    display: flex;
+    padding: 24rpx;
+    border-radius: 18rpx;
+    background: #f7f9fb;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rp-sub-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.rp-sub-big {
+    margin-top: 10rpx;
+    color: #16211d;
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    font-size: 64rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rp-sub-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.rp-delta.big {
+    font-size: 40rpx;
+}
+
+.rp-base {
+    display: block;
+    margin-top: 8rpx;
+    color: #8e98a3;
+    font-size: 26rpx;
+}
+
+.rp-grid3 {
+    display: flex;
+    margin-top: 16rpx;
+}
+
+.rp-grid3 .rp-cell {
+    flex: 1;
+    margin-right: 12rpx;
+}
+
+.rp-grid3 .rp-cell:last-child {
+    margin-right: 0;
+}
+
+.rp-grid2 {
+    display: flex;
+    margin-top: 16rpx;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.rp-grid2 .rp-cell {
+    width: calc(50% - 8rpx);
+    margin-bottom: 16rpx;
+}
+
+.rp-cell {
+    padding: 20rpx 18rpx;
+    border-radius: 16rpx;
+    background: #f7f9fb;
+}
+
+.rp-cell-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rp-cell-l {
+    display: block;
+    color: #3f4a56;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.rp-cell-v {
+    display: flex;
+    margin-top: 12rpx;
+    align-items: baseline;
+}
+
+.rp-cell-n {
+    color: #16211d;
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    font-size: 44rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rp-cell-u {
+    margin-left: 6rpx;
+    color: #6b7683;
+    font-size: 24rpx;
+}
+
+.rp-cell .rp-delta {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 26rpx;
+}
+
+.rp-cell .rp-base {
+    margin-top: 4rpx;
+}
+
+/* 图表通用 */
+.rp-chart-title {
+    display: block;
+    color: #1b2430;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.rp-legend {
+    display: flex;
+    margin-top: 20rpx;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-legend.wrap {
+    flex-wrap: wrap;
+}
+
+.rp-lg {
+    display: flex;
+    margin: 0 14rpx 8rpx;
+    color: #5b6b78;
+    font-size: 24rpx;
+    align-items: center;
+}
+
+.rp-lg-dot {
+    width: 20rpx;
+    height: 10rpx;
+    margin-right: 8rpx;
+    border-radius: 4rpx;
+}
+
+.rp-lg-dot.round {
+    width: 15rpx;
+    height: 15rpx;
+    border-radius: 50%;
+}
+
+.rp-chart {
+    display: flex;
+    margin-top: 16rpx;
+}
+
+.rp-yaxis {
+    display: flex;
+    width: 70rpx;
+    padding-right: 10rpx;
+    color: #9aa3ad;
+    font-size: 24rpx;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+    flex-shrink: 0;
+    align-self: stretch;
+}
+
+.rp-h220 {
+    height: 220rpx;
+}
+
+.rp-h200 {
+    height: 200rpx;
+}
+
+.rp-plot {
+    position: relative;
+    flex: 1;
+}
+
+.rp-gline {
+    position: absolute;
+    right: 0;
+    left: 0;
+    border-top: 1rpx dashed #edf0f3;
+}
+
+.rp-bars {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-end;
+}
+
+.rp-group {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.rp-group.sel {
+    border-radius: 8rpx;
+    background: rgba(47, 123, 246, 0.05);
+}
+
+.rp-bar {
+    width: 14rpx;
+    margin: 0 5rpx;
+    border-radius: 4rpx 4rpx 0 0;
+}
+
+.rp-xaxis {
+    display: flex;
+    margin: 12rpx 0 0 70rpx;
+    color: #2f7bf6;
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    font-size: 26rpx;
+    font-weight: 600;
+    justify-content: space-around;
+}
+
+.rp-sel {
+    margin-top: 14rpx;
+    padding: 14rpx 18rpx;
+    border-radius: 12rpx;
+    background: #eef4ff;
+    color: #2f4a7a;
+    font-size: 26rpx;
+    line-height: 1.5;
+}
+
+.rp-tipbar {
+    margin-top: 16rpx;
+    padding: 14rpx 0;
+    border-radius: 10rpx;
+    background: #f5f7fa;
+    color: #a0a8b2;
+    font-size: 26rpx;
+    text-align: center;
+}
+
+.rp-chart-foot {
+    display: flex;
+    margin-top: 16rpx;
+    color: #8e98a3;
+    font-size: 24rpx;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rp-expand {
+    position: relative;
+    width: 24rpx;
+    height: 20rpx;
+    border: 3rpx solid #5b6b78;
+    border-radius: 4rpx;
+}
+
+.rp-expand::before {
+    content: '';
+    position: absolute;
+    top: 4rpx;
+    left: 4rpx;
+    width: 6rpx;
+    height: 6rpx;
+    border-radius: 2rpx;
+    background: #5b6b78;
+    box-shadow: 8rpx 0 0 #5b6b78, 0 6rpx 0 #5b6b78, 8rpx 6rpx 0 #5b6b78;
+}
+
+/* 储能充放电 */
+.rp-ess-head {
+    margin-top: 14rpx;
+}
+
+.rp-ess-unit {
+    color: #8e98a3;
+    font-size: 24rpx;
+}
+
+.rp-ess-chart {
+    display: flex;
+    margin-top: 6rpx;
+}
+
+.rp-ess-plot {
+    position: relative;
+    width: 560rpx;
+    height: 300rpx;
+    flex-shrink: 0;
+}
+
+.rp-ess-zero {
+    position: absolute;
+    right: 0;
+    left: 0;
+    border-top: 2rpx solid #5470e8;
+}
+
+.rp-ess-group {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 68rpx;
+}
+
+.rp-ess-group.sel {
+    border-radius: 8rpx;
+    background: rgba(91, 91, 240, 0.06);
+}
+
+.rp-ess-bar {
+    position: absolute;
+    width: 16rpx;
+    border-radius: 4rpx;
+}
+
+/* 均价与套利 */
+.rp-price-unit {
+    margin-top: 16rpx;
+    color: #8e98a3;
+    font-size: 24rpx;
+}
+
+.rp-price-chart {
+    display: flex;
+    margin-top: 6rpx;
+}
+
+.rp-price-plot {
+    position: relative;
+    width: 560rpx;
+    height: 260rpx;
+    flex-shrink: 0;
+}
+
+.rp-price-bar {
+    position: absolute;
+    bottom: 0;
+    width: 24rpx;
+    border-radius: 6rpx 6rpx 0 0;
+    background: #f5a623;
+}
+
+.rp-line {
+    position: absolute;
+    height: 5rpx;
+    margin-top: -2rpx;
+    border-radius: 4rpx;
+    transform-origin: 0 50%;
+}
+
+.rp-line-dot {
+    position: absolute;
+    width: 10rpx;
+    height: 10rpx;
+    border: 4rpx solid #8b5cf6;
+    border-radius: 50%;
+    background: #ffffff;
+}

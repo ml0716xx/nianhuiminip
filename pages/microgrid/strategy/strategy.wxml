@@ -1,0 +1,62 @@
+<view class="st-page">
+    <view class="st-sitebar">
+        <text class="st-site">{{siteName}}</text>
+        <view class="st-online"><view class="st-wifi"></view><text>在线</text></view>
+    </view>
+
+    <view class="st-date" bindtap="changeDate">
+        <text class="st-date-text">{{date}}</text>
+        <view class="st-cal"><view class="st-cal-top"></view><view class="st-cal-body"></view></view>
+    </view>
+
+    <!-- AI 排程 -->
+    <view class="st-card">
+        <view class="st-card-head">
+            <text class="st-card-title">AI排程</text>
+            <view class="st-switch {{aiEnabled ? 'on' : ''}}" catchtap="toggleAi"><view class="st-knob"></view></view>
+        </view>
+        <view class="st-table">
+            <view class="st-tr st-th">
+                <text class="st-td st-no">编号</text>
+                <text class="st-td st-time">策略运行时间</text>
+                <text class="st-td st-strat">运行策略</text>
+            </view>
+            <view class="st-tr" wx:for="{{aiRows}}" wx:key="no" data-type="ai" data-slot="{{index}}" bindtap="openRow">
+                <text class="st-td st-no">{{item.no}}</text>
+                <text class="st-td st-time">{{item.time}}</text>
+                <view class="st-td st-strat">
+                    <text wx:if="{{!item.ai}}" class="st-strat-text">{{item.strategy}}</text>
+                    <text wx:else class="st-strat-ai">{{item.strategy}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="st-card-foot">
+            <view class="st-btn" bindtap="viewAiDetail"><text>查看详情</text></view>
+        </view>
+    </view>
+
+    <!-- 天气分组策略 -->
+    <view class="st-card" wx:for="{{groups}}" wx:key="id" wx:for-index="gIdx">
+        <view class="st-card-head">
+            <text class="st-card-title">{{item.name}}</text>
+            <view class="st-switch {{item.enabled ? 'on' : ''}}" data-idx="{{gIdx}}" catchtap="toggleGroup"><view class="st-knob"></view></view>
+        </view>
+        <view class="st-table">
+            <view class="st-tr st-th">
+                <text class="st-td st-no">编号</text>
+                <text class="st-td st-time">策略运行时间</text>
+                <text class="st-td st-strat">运行策略</text>
+            </view>
+            <view class="st-tr" wx:for="{{item.rows}}" wx:for-item="row" wx:for-index="rIdx" wx:key="no" data-type="weather" data-idx="{{gIdx}}" data-slot="{{rIdx}}" data-name="{{item.name}}" bindtap="openGroupRow">
+                <text class="st-td st-no">{{row.no}}</text>
+                <text class="st-td st-time">{{row.time}}</text>
+                <view class="st-td st-strat">
+                    <text class="st-strat-text">{{row.strategy}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="st-card-foot">
+            <view class="st-btn" data-idx="{{gIdx}}" bindtap="viewGroupDetail"><text>查看详情</text></view>
+        </view>
+    </view>
+</view>

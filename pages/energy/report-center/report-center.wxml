@@ -1,0 +1,19 @@
+<view class="rc-page">
+    <view class="rc-header" style="padding-top: {{statusBarHeight}}px;">
+        <view class="rc-nav">
+            <view class="rc-back" bindtap="goBack"><view class="rc-back-icon"></view></view>
+            <text class="rc-title">报表中心</text>
+        </view>
+    </view>
+
+    <view class="rc-card tap" hover-class="tap-hover" bindtap="openConsumptionReport">
+        <view class="rc-head">
+            <view class="rc-ico"><view class="rc-ico-chart"></view></view>
+            <text class="rc-name">消纳报表</text>
+            <text class="rc-arrow">›</text>
+        </view>
+        <text class="rc-desc">综合展示发用电与消纳平衡数据</text>
+        <view class="rc-line"></view>
+        <text class="rc-metrics">核心指标：自消纳比例 | 发电量 | 自消纳电量 | 上网电量 ...</text>
+    </view>
+</view>

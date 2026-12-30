@@ -1,0 +1,32 @@
+<view class="cr-page">
+    <view class="cr-header" style="padding-top: {{statusBarHeight}}px;">
+        <view class="cr-nav">
+            <view class="cr-back" bindtap="goBack"><view class="cr-back-icon"></view></view>
+            <text class="cr-title">能碳报告</text>
+        </view>
+    </view>
+
+    <view class="cr-filter">
+        <view class="cr-station" bindtap="pickStation"><text>{{station}}</text><text class="cr-chev"></text></view>
+        <view class="cr-year" bindtap="pickYear"><text>{{year}}</text><view class="cr-cal"><view class="cr-cal-top"></view><view class="cr-cal-body"></view></view></view>
+    </view>
+
+    <view class="cr-group">基础版</view>
+
+    <view class="cr-list">
+        <view class="cr-item" wx:for="{{reports}}" wx:key="month">
+            <view class="cr-top" data-title="{{item.title}}" bindtap="openReport">
+                <image class="cr-cover" src="/assets/images/report-cover.jpg" mode="aspectFit" />
+                <text class="cr-name">{{item.title}}</text>
+            </view>
+            <view class="cr-acts">
+                <view class="cr-act" data-title="{{item.title}}" bindtap="openReport">
+                    <view class="cr-act-ico view"></view><text>查看</text>
+                </view>
+                <view class="cr-act" data-title="{{item.title}}" bindtap="shareReport">
+                    <view class="cr-act-ico share"></view><text>分享</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

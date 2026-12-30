@@ -1,0 +1,117 @@
+.rc-page {
+    min-height: 100vh;
+    padding-bottom: 60rpx;
+    background: #f5f7fa;
+}
+
+.rc-header {
+    background: #ffffff;
+    border-bottom: 1rpx solid #eef0f3;
+}
+
+.rc-nav {
+    position: relative;
+    display: flex;
+    height: 88rpx;
+    padding: 0 28rpx;
+    align-items: center;
+}
+
+.rc-back {
+    display: flex;
+    width: 48rpx;
+    height: 48rpx;
+    align-items: center;
+    justify-content: center;
+}
+
+.rc-back-icon {
+    width: 18rpx;
+    height: 18rpx;
+    border-bottom: 4rpx solid #1f2937;
+    border-left: 4rpx solid #1f2937;
+    transform: rotate(45deg);
+}
+
+.rc-title {
+    position: absolute;
+    left: 50%;
+    color: #1f2329;
+    font-size: 36rpx;
+    font-weight: 600;
+    transform: translateX(-50%);
+}
+
+.rc-card {
+    margin: 24rpx 22rpx 0;
+    padding: 30rpx 28rpx 24rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+}
+
+.rc-head {
+    display: flex;
+    align-items: center;
+}
+
+.rc-ico {
+    display: flex;
+    width: 68rpx;
+    height: 68rpx;
+    margin-right: 20rpx;
+    border-radius: 16rpx;
+    background: #e6f8f0;
+    align-items: center;
+    justify-content: center;
+}
+
+.rc-ico-chart {
+    position: relative;
+    width: 34rpx;
+    height: 26rpx;
+    border: 3rpx solid #00b578;
+    border-radius: 4rpx;
+}
+
+.rc-ico-chart::after {
+    content: '';
+    position: absolute;
+    bottom: 4rpx;
+    left: 4rpx;
+    width: 0;
+    height: 0;
+    border-right: 10rpx solid transparent;
+    border-bottom: 14rpx solid #00b578;
+    border-left: 10rpx solid transparent;
+}
+
+.rc-name {
+    flex: 1;
+    color: #1f2329;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.rc-arrow {
+    color: #b3b9c0;
+    font-size: 40rpx;
+}
+
+.rc-desc {
+    display: block;
+    margin-top: 18rpx;
+    color: #6b7280;
+    font-size: 30rpx;
+}
+
+.rc-line {
+    height: 1rpx;
+    margin: 26rpx 0 22rpx;
+    background: #f0f2f5;
+}
+
+.rc-metrics {
+    display: block;
+    color: #6b7280;
+    font-size: 26rpx;
+}

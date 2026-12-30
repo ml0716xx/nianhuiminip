@@ -1,0 +1,60 @@
+<view class="cp-page">
+    <view class="cp-header" style="padding-top: {{statusBarHeight}}px;">
+        <view class="cp-nav">
+            <view class="cp-back" bindtap="goBack"><view class="cp-back-icon"></view></view>
+            <text class="cp-title">消纳报表</text>
+        </view>
+    </view>
+
+    <view class="cp-card">
+        <text class="cp-label">所选对象</text>
+        <view class="cp-select" bindtap="pickStation"><text>{{station}}</text><text class="cp-chev"></text></view>
+    </view>
+
+    <view class="cp-card">
+        <text class="cp-label">报表类型</text>
+        <view class="cp-grid">
+            <view class="cp-type {{reportType === item ? 'on' : ''}}" wx:for="{{types}}" wx:key="*this" data-type="{{item}}" bindtap="pickType"><text>{{item}}</text></view>
+        </view>
+    </view>
+
+    <view class="cp-card">
+        <text class="cp-label">周期类型</text>
+        <view class="cp-periods">
+            <view class="cp-period {{period === item ? 'on' : ''}}" wx:for="{{periods}}" wx:key="*this" data-period="{{item}}" bindtap="pickPeriod"><text>{{item}}</text></view>
+        </view>
+
+        <view class="cp-row">
+            <view class="cp-row-l"><view class="cp-clock"></view><text>数据间隔</text></view>
+            <text class="cp-row-v">{{interval}}</text>
+        </view>
+
+        <view class="cp-block">
+            <view class="cp-row-l"><view class="cp-cal"></view><text>统计周期</text></view>
+            <view class="cp-seg">
+                <view class="cp-seg-i {{scope === '本月' ? 'on' : ''}}" data-scope="本月" bindtap="pickScope"><text>本月</text></view>
+                <view class="cp-seg-i {{scope === '上月' ? 'on' : ''}}" data-scope="上月" bindtap="pickScope"><text>上月</text></view>
+            </view>
+            <view class="cp-dates">
+                <view class="cp-date">
+                    <text class="cp-date-l">开始时间</text>
+                    <view class="cp-date-v"><text>{{startDate}}</text><view class="cp-cal sm"></view></view>
+                </view>
+                <text class="cp-date-arrow">→</text>
+                <view class="cp-date">
+                    <text class="cp-date-l">结束时间</text>
+                    <view class="cp-date-v"><text>{{endDate}}</text><view class="cp-cal sm"></view></view>
+                </view>
+            </view>
+        </view>
+
+        <view class="cp-row cp-preview" bindtap="previewHeader">
+            <view class="cp-row-l"><view class="cp-table"></view><text>报表表头预览</text></view>
+            <text class="cp-row-v">查看 ›</text>
+        </view>
+    </view>
+
+    <view class="cp-bottom">
+        <view class="cp-gen" bindtap="generate"><view class="cp-gen-ico"></view><text>生成报表</text></view>
+    </view>
+</view>

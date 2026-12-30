@@ -1,0 +1,10 @@
+{
+  "name": "annual-meeting-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "年会扫码体验小程序：智能微网 + 智慧能管",
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "latest",
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.7a7e653.202612091055"
+  }
+}

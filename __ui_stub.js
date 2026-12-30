@@ -1,0 +1,1 @@
+const noop=function(){};module.exports={toast:noop,modal:noop,actionSheet:noop,statusBarHeight:function(){return 44;},navigateTo:noop,redirectTo:noop,reLaunch:noop,navigateBack:noop,getStorage:function(k,f){return f;},setStorage:noop};

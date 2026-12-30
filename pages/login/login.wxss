@@ -1,0 +1,264 @@
+.login-page {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    background: linear-gradient(180deg, #628a81 0%, #4d7066 34%, #37554c 68%, #2a433b 100%);
+}
+
+.hero {
+    display: block;
+    width: 750rpx;
+}
+
+.sheet {
+    position: relative;
+    z-index: 2;
+    margin-top: -52rpx;
+    padding: 44rpx 40rpx 40rpx;
+    border-radius: 40rpx 40rpx 0 0;
+    background: rgba(26, 46, 40, 0.34);
+}
+
+.field {
+    margin-bottom: 32rpx;
+}
+
+.field-label {
+    display: block;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 500;
+}
+
+.field-input {
+    height: 82rpx;
+    margin-top: 6rpx;
+    border-bottom: 1rpx solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    font-size: 28rpx;
+}
+
+.ph {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.code-row {
+    display: flex;
+    align-items: center;
+}
+
+.code-input {
+    flex: 1;
+}
+
+.code-btn {
+    margin-left: 20rpx;
+    padding: 0 30rpx;
+    height: 68rpx;
+    border: 1rpx solid #24c08a;
+    border-radius: 10rpx;
+    color: #24c08a;
+    font-size: 26rpx;
+    line-height: 66rpx;
+    white-space: nowrap;
+}
+
+.code-btn.disabled {
+    border-color: rgba(36, 192, 138, 0.4);
+    color: rgba(36, 192, 138, 0.55);
+}
+
+.agree-row {
+    display: flex;
+    margin: 6rpx 0 34rpx;
+    align-items: center;
+}
+
+.checkbox {
+    display: flex;
+    width: 32rpx;
+    height: 32rpx;
+    margin-right: 12rpx;
+    border: 2rpx solid rgba(255, 255, 255, 0.6);
+    border-radius: 6rpx;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkbox.on {
+    border-color: #00b578;
+    background: #00b578;
+}
+
+.check-mark {
+    color: #ffffff;
+    font-size: 22rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.agree-text,
+.agree-link {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 23rpx;
+}
+
+.agree-link {
+    color: #24c08a;
+}
+
+.btn-login {
+    display: flex;
+    height: 92rpx;
+    border-radius: 12rpx;
+    background: rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 30rpx;
+    font-weight: 500;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-login.ready {
+    background: #00b578;
+    color: #ffffff;
+    box-shadow: 0 12rpx 28rpx rgba(0, 181, 120, 0.28);
+}
+
+.btn-quick {
+    display: flex;
+    height: 92rpx;
+    margin-top: 24rpx;
+    border: 2rpx solid #00b578;
+    border-radius: 12rpx;
+    color: #16c384;
+    font-size: 30rpx;
+    font-weight: 500;
+    align-items: center;
+    justify-content: center;
+}
+
+.notice {
+    display: flex;
+    margin-top: 30rpx;
+    align-items: center;
+    justify-content: center;
+}
+
+.notice-icon {
+    display: flex;
+    width: 26rpx;
+    height: 26rpx;
+    margin-right: 10rpx;
+    border: 2rpx solid #e85d7a;
+    border-radius: 50%;
+    color: #e85d7a;
+    font-size: 18rpx;
+    font-weight: 700;
+    line-height: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.notice-text {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 22rpx;
+}
+
+.open-card {
+    display: flex;
+    margin: 34rpx 36rpx 48rpx;
+    padding: 34rpx 32rpx;
+    border-radius: 24rpx;
+    background: rgba(255, 255, 255, 0.1);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.open-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.open-title {
+    color: #ffffff;
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.open-sub {
+    margin-top: 10rpx;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 24rpx;
+}
+
+.open-right {
+    display: flex;
+    color: #16c384;
+    font-size: 26rpx;
+    align-items: center;
+}
+
+.open-arrow {
+    display: flex;
+    width: 28rpx;
+    height: 28rpx;
+    margin-left: 8rpx;
+    border-radius: 50%;
+    background: #16c384;
+    color: #ffffff;
+    font-size: 22rpx;
+    line-height: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 99;
+    display: flex;
+    padding: 0 60rpx;
+    background: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+}
+
+.dialog {
+    width: 100%;
+    padding: 40rpx 36rpx 32rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.dialog-title {
+    display: block;
+    color: #1f2329;
+    font-size: 32rpx;
+    font-weight: 700;
+    text-align: center;
+}
+
+.dialog-body {
+    display: block;
+    margin-top: 24rpx;
+    color: #5b6b78;
+    font-size: 26rpx;
+    line-height: 1.7;
+}
+
+.dialog-btn {
+    display: flex;
+    height: 76rpx;
+    margin-top: 32rpx;
+    border-radius: 12rpx;
+    background: #00b578;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+}

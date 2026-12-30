@@ -1,0 +1,465 @@
+<view class="eg-page">
+    <view class="eg-header" style="padding-top: {{statusBarHeight}}px;">
+        <view class="eg-nav">
+            <view class="eg-nav-left">
+                <view class="eg-back" bindtap="goBack"><view class="eg-back-icon"></view></view>
+                <text class="eg-nav-title">智慧能管</text>
+            </view>
+            <view class="eg-nav-right">
+                <view class="eg-bell" bindtap="onNotify">
+                    <view class="eg-bell-icon"></view>
+                    <view class="eg-bell-dot"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="eg-tabs">
+        <view class="eg-tab {{activeTab === item.key ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="switchTab">
+            <text>{{item.label}}</text>
+        </view>
+    </view>
+
+    <view class="eg-body">
+        <!-- 发电 -->
+        <block wx:if="{{activeTab === 'generation'}}">
+            <view class="eg-card flat">
+                <view class="eg-card-head pad-head">
+                    <view class="eg-card-title"><text class="eg-ico">消</text><text>消纳分析</text></view>
+                    <view class="eg-date" bindtap="showDemoTip" data-name="消纳分析"><text>{{date}}</text><text class="eg-arrow">›</text></view>
+                </view>
+                <view class="ca-flow-wrap">
+                    <image class="ca-flow" src="/assets/images/energy-flow.jpg" mode="widthFix" />
+                    <!-- 能流动态：沿管道流动的绿色光段 -->
+                    <view class="ef-pipe ef-h ef-lt"><view class="ef-run ef-left"></view></view>
+                    <view class="ef-pipe ef-v ef-lv"><view class="ef-run ef-down"></view></view>
+                    <view class="ef-pipe ef-h ef-rt"><view class="ef-run ef-right"></view></view>
+                    <view class="ef-pipe ef-v ef-rv"><view class="ef-run ef-down"></view></view>
+                    <view class="ef-pipe ef-h ef-bm"><view class="ef-run ef-left"></view></view>
+                    <view class="ca-weather ca-weather-inflow">
+                        <view class="ca-cloud"></view>
+                        <text>{{weather}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="eg-card">
+                <view class="ca-income-row">
+                    <view class="ca-income-i">
+                        <text class="ca-l">今日发电收益</text>
+                        <view class="ca-v"><text class="ca-n">1916.24</text><text class="ca-u">元</text></view>
+                    </view>
+                    <view class="ca-income-i">
+                        <text class="ca-l">今日自消纳收益</text>
+                        <view class="ca-v"><text class="ca-n">1916.24</text><text class="ca-u">元</text></view>
+                    </view>
+                </view>
+                <view class="ca-income-i ca-income-bottom">
+                    <text class="ca-l">今日上网收益</text>
+                    <view class="ca-v"><text class="ca-n">0</text><text class="ca-u">元</text></view>
+                </view>
+            </view>
+
+            <view class="eg-card">
+                <view class="ca-between">
+                    <text class="ca-l">今日发电量</text>
+                    <view class="ca-v"><text class="ca-n sm">2682.3</text><text class="ca-u">kWh</text></view>
+                </view>
+                <view class="ca-bar"><view class="ca-bar-in"></view></view>
+
+                <view class="ca-self-row">
+                    <view class="ca-self-l">
+                        <view class="ca-dot green"></view>
+                        <text class="ca-l">今日自消纳电量</text>
+                        <text class="ca-strong">2682.3</text>
+                        <text class="ca-u">kWh</text>
+                    </view>
+                    <view class="ca-self-r">
+                        <text class="ca-l">今日自消纳比例</text>
+                        <view class="ca-rate"><text class="ca-rate-n">100</text><text class="ca-u">%</text></view>
+                    </view>
+                </view>
+
+                <view class="ca-grid-row">
+                    <view class="ca-dot gray"></view>
+                    <text class="ca-l">今日上网电量</text>
+                    <text class="ca-strong">0</text>
+                    <text class="ca-u">kWh</text>
+                </view>
+            </view>
+
+            <view class="eg-card">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">趋</text><text>消纳趋势图</text></view>
+                </view>
+                <view class="ca-top-tabs">
+                    <view class="ca-top-tab {{caTopTab === item ? 'on' : ''}}" wx:for="{{caTopTabs}}" wx:key="*this" data-tab="{{item}}" bindtap="pickCaTopTab">
+                        <text>{{item}}</text>
+                    </view>
+                </view>
+                <view class="ca-trend-body">
+                    <view class="ca-seg">
+                        <view class="ca-seg-i {{caRange === item ? 'on' : ''}}" wx:for="{{ranges}}" wx:key="*this" data-range="{{item}}" bindtap="pickCaRange">
+                            <text>{{item}}</text>
+                        </view>
+                    </view>
+                    <view class="ca-date">
+                        <view class="ca-date-arrow" bindtap="prevCaDay"><view class="ca-chevron left"></view></view>
+                        <view class="ca-date-pill">
+                            <text>{{date}}</text>
+                            <view class="ca-cal"><view class="ca-cal-top"></view><view class="ca-cal-body"></view></view>
+                        </view>
+                        <view class="ca-date-arrow" bindtap="nextCaDay"><view class="ca-chevron right"></view></view>
+                    </view>
+
+                    <text class="ca-l ca-mt">{{caView.label}}</text>
+                    <view class="ca-rate big"><text class="ca-rate-n">{{caView.value}}</text><text class="ca-rate-u">{{caView.unit}}</text></view>
+                    <text class="ca-date-s">{{dateCn}}</text>
+
+                    <view class="ca-chart">
+                        <view class="ca-y-axis"><text wx:for="{{caView.yLabels}}" wx:key="*this">{{item}}</text></view>
+                        <view class="ca-plot">
+                            <view class="ca-gridline" style="top: 0rpx;"></view>
+                            <view class="ca-gridline" style="top: 85rpx;"></view>
+                            <view class="ca-gridline" style="top: 170rpx;"></view>
+                            <view class="ca-gridline" style="top: 255rpx;"></view>
+                            <view class="ca-gridline" style="top: 340rpx;"></view>
+                            <view class="ca-bars">
+                                <view class="ca-bar-col" wx:for="{{caView.bars}}" wx:key="index" style="height: {{item}}%;"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="ca-xaxis single"><text wx:for="{{caXLabels}}" wx:key="*this">{{item}}</text></view>
+
+                    <view class="ca-legend">
+                        <view class="ca-lg"><view class="ca-legend-bar"></view><text>{{caView.legend}}</text></view>
+                    </view>
+
+                    <view class="ca-donut-row">
+                        <view class="ca-donut-side">
+                            <view class="ca-donut-v"><text class="ca-donut-n green">{{caView.donut.left}}</text><text class="ca-u">kWh</text></view>
+                            <text class="ca-donut-l">自消纳电量</text>
+                            <text class="ca-donut-s">{{caView.donut.leftSub}}</text>
+                        </view>
+                        <view class="ca-donut">
+                            <view class="ca-donut-inner">
+                                <text class="ca-donut-cn">{{caView.donut.center}}</text>
+                                <text class="ca-donut-cl">发电量</text>
+                            </view>
+                        </view>
+                        <view class="ca-donut-side">
+                            <view class="ca-donut-v"><text class="ca-donut-n orange">{{caView.donut.right}}</text><text class="ca-u">kWh</text></view>
+                            <text class="ca-donut-l">上网电量</text>
+                            <text class="ca-donut-s">{{caView.donut.rightSub}}</text>
+                        </view>
+                    </view>
+
+                    <view class="st-row">
+                        <view class="st-i">
+                            <text class="st-l">{{caView.stats.avg.label}}</text>
+                            <view class="st-v"><text class="st-n">{{caView.stats.avg.value}}</text><text class="st-u">{{caView.stats.avg.unit}}</text></view>
+                        </view>
+                        <view class="st-i">
+                            <text class="st-l">{{caView.stats.max.label}}</text>
+                            <view class="st-v"><text class="st-n">{{caView.stats.max.value}}</text><text class="st-u">{{caView.stats.max.unit}}</text></view>
+                            <text class="st-t" wx:if="{{caView.stats.max.time}}">{{caView.stats.max.time}}</text>
+                        </view>
+                        <view class="st-i">
+                            <text class="st-l">{{caView.stats.min.label}}</text>
+                            <view class="st-v"><text class="st-n">{{caView.stats.min.value}}</text><text class="st-u">{{caView.stats.min.unit}}</text></view>
+                            <text class="st-t" wx:if="{{caView.stats.min.time}}">{{caView.stats.min.time}}</text>
+                        </view>
+                    </view>
+
+                    <view class="ca-report-btn tap" hover-class="tap-hover" bindtap="viewReport">
+                        <view class="ca-report-ico"></view>
+                        <text>查看明细报表</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="eg-card tap" hover-class="tap-hover" bindtap="showDemoTip" data-name="电站监测">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">站</text><text>电站监测</text></view>
+                    <text class="eg-arrow">›</text>
+                </view>
+                <view class="eg-status-row">
+                    <view class="eg-st"><view class="eg-st-l"><view class="eg-st-dot ok"></view><text>正常</text></view><text class="eg-st-n">1</text></view>
+                    <view class="eg-st"><view class="eg-st-l"><view class="eg-st-dot warn"></view><text>故障</text></view><text class="eg-st-n">0</text></view>
+                    <view class="eg-st"><view class="eg-st-l"><view class="eg-st-dot off"></view><text>离线</text></view><text class="eg-st-n">0</text></view>
+                </view>
+            </view>
+        </block>
+
+        <!-- 用能 -->
+        <block wx:if="{{activeTab === 'consumption'}}">
+            <view class="eg-card">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">用</text><text>用能概览</text></view>
+                </view>
+                <view class="ov-grid">
+                    <view class="ov-i">
+                        <text class="ov-l">今日总用电量</text>
+                        <view class="ov-v"><text class="ov-n">2.24</text><text class="ov-u">万kWh</text></view>
+                        <text class="ov-cmp">较昨日同期 <text class="down">↘ 2.59%</text></text>
+                    </view>
+                    <view class="ov-i">
+                        <text class="ov-l">今日总电费</text>
+                        <view class="ov-v"><text class="ov-n">1.19</text><text class="ov-u">万元</text></view>
+                        <text class="ov-cmp">较昨日同期 <text class="down">↘ 4.37%</text></text>
+                    </view>
+                    <view class="ov-i">
+                        <text class="ov-l">当月总用电量</text>
+                        <view class="ov-v"><text class="ov-n">87.49</text><text class="ov-u">万kWh</text></view>
+                        <text class="ov-cmp">较上月同期 <text class="down">↘ 14.52%</text></text>
+                    </view>
+                    <view class="ov-i">
+                        <text class="ov-l">当月总电费</text>
+                        <view class="ov-v"><text class="ov-n">67.78</text><text class="ov-u">万元</text></view>
+                        <text class="ov-cmp">较上月同期 <text class="down">↘ 5.9%</text></text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="eg-card">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">趋</text><text>用能趋势图</text></view>
+                </view>
+                <view class="ca-top-tabs">
+                    <view class="ca-top-tab {{useMetric === item ? 'on' : ''}}" wx:for="{{useMetrics}}" wx:key="*this" data-m="{{item}}" bindtap="pickUseMetric">
+                        <text>{{item}}</text>
+                    </view>
+                </view>
+                <view class="ca-trend-body">
+                    <view class="ca-seg">
+                        <view class="ca-seg-i {{useRange === item ? 'on' : ''}}" wx:for="{{ranges}}" wx:key="*this" data-range="{{item}}" bindtap="pickUseRange">
+                            <text>{{item}}</text>
+                        </view>
+                    </view>
+                    <view class="ca-date">
+                        <view class="ca-date-arrow" bindtap="prevUseDay"><view class="ca-chevron left"></view></view>
+                        <view class="ca-date-pill">
+                            <text>{{date}}</text>
+                            <view class="ca-cal"><view class="ca-cal-top"></view><view class="ca-cal-body"></view></view>
+                        </view>
+                        <view class="ca-date-arrow" bindtap="nextUseDay"><view class="ca-chevron right"></view></view>
+                    </view>
+
+                    <text class="ca-l ca-mt">{{useView.label}}</text>
+                    <view class="ca-rate big"><text class="ca-rate-n">{{useView.value}}</text><text class="ca-rate-u">{{useView.unit}}</text></view>
+                    <text class="ca-date-s">{{useView.caption || dateCn}}</text>
+
+                    <view class="ca-chart">
+                        <view class="ca-y-axis"><text wx:for="{{useView.yLabels}}" wx:key="*this">{{item}}</text></view>
+                        <view class="ca-plot">
+                            <view class="ca-gridline" style="top: 0rpx;"></view>
+                            <view class="ca-gridline" style="top: 85rpx;"></view>
+                            <view class="ca-gridline" style="top: 170rpx;"></view>
+                            <view class="ca-gridline" style="top: 255rpx;"></view>
+                            <view class="ca-gridline" style="top: 340rpx;"></view>
+                            <view class="ca-bars" wx:if="{{useMetric !== '功率'}}">
+                                <view class="ca-bar-col" wx:for="{{useView.bars}}" wx:key="index" style="height: {{item}}%;"></view>
+                            </view>
+                            <view class="use-line" wx:else>
+                                <view class="use-line-col" wx:for="{{useView.bars}}" wx:key="index" style="height: {{item}}%;"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="ca-xaxis single"><text wx:for="{{useXLabels}}" wx:key="*this">{{item}}</text></view>
+
+                    <view class="ca-legend" wx:if="{{useMetric !== '功率'}}">
+                        <view class="ca-lg"><view class="ca-legend-bar"></view><text>{{useView.legend}}</text></view>
+                    </view>
+                    <view class="ca-legend" wx:else>
+                        <view class="ca-lg"><view class="ca-legend-line"></view><text>{{useView.legend}}</text></view>
+                    </view>
+
+                    <block wx:if="{{useMetric !== '功率'}}">
+                        <view class="ca-unit-note">{{useView.unitNote}}</view>
+                        <view class="st-row">
+                            <view class="st-i">
+                                <text class="st-l">{{useView.stats.avg.label}}</text>
+                                <view class="st-v"><text class="st-n">{{useView.stats.avg.value}}</text><text class="st-u">{{useView.stats.avg.unit}}</text></view>
+                            </view>
+                            <view class="st-i">
+                                <text class="st-l">{{useView.stats.max.label}}</text>
+                                <view class="st-v"><text class="st-n">{{useView.stats.max.value}}</text><text class="st-u">{{useView.stats.max.unit}}</text></view>
+                                <text class="st-t" wx:if="{{useView.stats.max.time}}">{{useView.stats.max.time}}</text>
+                            </view>
+                            <view class="st-i">
+                                <text class="st-l">{{useView.stats.min.label}}</text>
+                                <view class="st-v"><text class="st-n">{{useView.stats.min.value}}</text><text class="st-u">{{useView.stats.min.unit}}</text></view>
+                                <text class="st-t" wx:if="{{useView.stats.min.time}}">{{useView.stats.min.time}}</text>
+                            </view>
+                        </view>
+                    </block>
+                </view>
+            </view>
+
+            <view class="eg-card">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">时</text><text>分时用电统计</text></view>
+                    <view class="eg-date" bindtap="showDemoTip" data-name="分时用电统计"><text>{{month}}</text><text class="eg-arrow">›</text></view>
+                </view>
+                <view class="eg-ring-row">
+                    <view>
+                        <text class="eg-kv-l">尖峰总用电量</text>
+                        <view class="eg-kv-v"><text class="eg-kv-n">6.53</text><text class="eg-kv-u">万kWh</text></view>
+                    </view>
+                    <view class="eg-ring partial">
+                        <view class="eg-ring-inner"><text>8.2%</text></view>
+                    </view>
+                </view>
+            </view>
+        </block>
+
+        <!-- 碳排 -->
+        <block wx:if="{{activeTab === 'carbon'}}">
+            <view class="eg-card">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">碳</text><text>碳排概览</text></view>
+                </view>
+                <view class="ov-grid carbon-grid">
+                    <view class="ov-i">
+                        <text class="ov-l">今日总碳排</text>
+                        <view class="ov-v"><text class="ov-n">13.4</text><text class="ov-u">tCO₂</text></view>
+                        <text class="ov-cmp">较昨日同期 <text class="down">↘ 42.84%</text></text>
+                    </view>
+                    <view class="ov-i">
+                        <text class="ov-l">今日碳减排</text>
+                        <view class="ov-v"><text class="ov-n">524.9</text><text class="ov-u">kgCO₂</text></view>
+                        <text class="ov-cmp">较昨日同期 <text class="down">↘ 79.95%</text></text>
+                    </view>
+                    <view class="ov-i span2">
+                        <text class="ov-l">今日净碳排</text>
+                        <view class="ov-v"><text class="ov-n">12.87</text><text class="ov-u">tCO₂</text></view>
+                        <text class="ov-cmp">较昨日同期 <text class="down">↘ 38.17%</text></text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="eg-card">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">趋</text><text>碳排趋势图</text><text class="eg-help">?</text></view>
+                </view>
+                <view class="ca-top-tabs">
+                    <view class="ca-top-tab {{carbonMetric === item ? 'on' : ''}}" wx:for="{{carbonMetrics}}" wx:key="*this" data-m="{{item}}" bindtap="pickCarbonMetric">
+                        <text>{{item}}</text>
+                    </view>
+                </view>
+                <view class="ca-trend-body">
+                    <view class="ca-seg">
+                        <view class="ca-seg-i {{carbonRange === item ? 'on' : ''}}" wx:for="{{ranges}}" wx:key="*this" data-range="{{item}}" bindtap="pickCarbonRange">
+                            <text>{{item}}</text>
+                        </view>
+                    </view>
+                    <view class="ca-date">
+                        <view class="ca-date-arrow" bindtap="prevCarbonDay"><view class="ca-chevron left"></view></view>
+                        <view class="ca-date-pill">
+                            <text>{{date}}</text>
+                            <view class="ca-cal"><view class="ca-cal-top"></view><view class="ca-cal-body"></view></view>
+                        </view>
+                        <view class="ca-date-arrow" bindtap="nextCarbonDay"><view class="ca-chevron right"></view></view>
+                    </view>
+
+                    <text class="ca-l ca-mt">{{carbonView.label}}</text>
+                    <view class="ca-rate big"><text class="ca-rate-n">{{carbonView.value}}</text><text class="ca-rate-u">{{carbonView.unit}}</text></view>
+                    <text class="ca-date-s">{{dateCn}}</text>
+
+                    <view class="ca-chart">
+                        <view class="ca-y-axis"><text wx:for="{{carbonView.yLabels}}" wx:key="*this">{{item}}</text></view>
+                        <view class="ca-plot">
+                            <view class="ca-gridline" style="top: 0rpx;"></view>
+                            <view class="ca-gridline" style="top: 85rpx;"></view>
+                            <view class="ca-gridline" style="top: 170rpx;"></view>
+                            <view class="ca-gridline" style="top: 255rpx;"></view>
+                            <view class="ca-gridline" style="top: 340rpx;"></view>
+                            <view class="ca-bars">
+                                <view class="ca-bar-col" wx:for="{{carbonView.bars}}" wx:key="index" style="height: {{item}}%;"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="ca-xaxis single"><text wx:for="{{carbonXLabels}}" wx:key="*this">{{item}}</text></view>
+
+                    <view class="ca-legend">
+                        <view class="ca-lg"><view class="ca-legend-bar"></view><text>{{carbonView.label}}</text></view>
+                    </view>
+
+                    <view class="st-row">
+                        <view class="st-i">
+                            <text class="st-l">{{carbonView.stats.avg.label}}</text>
+                            <view class="st-v"><text class="st-n">{{carbonView.stats.avg.value}}</text><text class="st-u">{{carbonView.stats.avg.unit}}</text></view>
+                        </view>
+                        <view class="st-i">
+                            <text class="st-l">{{carbonView.stats.max.label}}</text>
+                            <view class="st-v"><text class="st-n">{{carbonView.stats.max.value}}</text><text class="st-u">{{carbonView.stats.max.unit}}</text></view>
+                            <text class="st-t" wx:if="{{carbonView.stats.max.time}}">{{carbonView.stats.max.time}}</text>
+                        </view>
+                        <view class="st-i">
+                            <text class="st-l">{{carbonView.stats.min.label}}</text>
+                            <view class="st-v"><text class="st-n">{{carbonView.stats.min.value}}</text><text class="st-u">{{carbonView.stats.min.unit}}</text></view>
+                            <text class="st-t" wx:if="{{carbonView.stats.min.time}}">{{carbonView.stats.min.time}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+
+        <!-- 分析 -->
+        <block wx:if="{{activeTab === 'analysis'}}">
+            <view class="eg-entry tap" hover-class="tap-hover" bindtap="openCarbonReport">
+                <view class="eg-entry-main">
+                    <view class="eg-entry-title"><text class="eg-ico">报</text><text>能碳报告</text></view>
+                    <text class="eg-entry-desc">智能解读发电、能耗与碳排数据，自动生成优化建议报告，能效管理一目了然。</text>
+                </view>
+                <image class="eg-entry-art" src="/assets/images/entry-report.jpg" mode="aspectFit" />
+                <text class="eg-arrow eg-entry-arrow">›</text>
+            </view>
+            <view class="eg-entry tap" hover-class="tap-hover" bindtap="openReportCenter">
+                <view class="eg-entry-main">
+                    <view class="eg-entry-title"><text class="eg-ico">表</text><text>报表中心</text></view>
+                    <text class="eg-entry-desc">汇聚发电、用能、碳排等明细数据，可按需筛选导出，让每笔能耗有据可查。</text>
+                </view>
+                <image class="eg-entry-art" src="/assets/images/entry-center.jpg" mode="aspectFit" />
+                <text class="eg-arrow eg-entry-arrow">›</text>
+            </view>
+        </block>
+
+        <!-- 设备 -->
+        <block wx:if="{{activeTab === 'device'}}">
+            <view class="eg-card tap" hover-class="tap-hover" bindtap="showDemoTip" data-name="设备台账">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">台</text><text>设备台账</text></view>
+                    <text class="eg-arrow">›</text>
+                </view>
+                <view class="eg-status-row eg-status-4">
+                    <view class="eg-st"><view class="eg-st-l"><view class="eg-st-dot ok"></view><text>正常</text></view><text class="eg-st-n">0</text></view>
+                    <view class="eg-st"><view class="eg-st-l"><view class="eg-st-dot idle"></view><text>闲置</text></view><text class="eg-st-n">0</text></view>
+                    <view class="eg-st"><view class="eg-st-l"><view class="eg-st-dot scrapped"></view><text>报废</text></view><text class="eg-st-n">0</text></view>
+                    <view class="eg-st"><view class="eg-st-l"><view class="eg-st-dot warn"></view><text>停用</text></view><text class="eg-st-n">0</text></view>
+                </view>
+            </view>
+
+            <view class="eg-card tap" hover-class="tap-hover" bindtap="showDemoTip" data-name="告警记录">
+                <view class="eg-card-head">
+                    <view class="eg-card-title"><text class="eg-ico">警</text><text>告警记录</text></view>
+                    <text class="eg-arrow">›</text>
+                </view>
+                <view class="eg-status-row">
+                    <view class="eg-st"><text class="eg-st-l">未恢复</text><text class="eg-st-n">4</text></view>
+                    <view class="eg-st"><text class="eg-st-l">近3天新增</text><text class="eg-st-n">50</text></view>
+                    <view class="eg-st"><text class="eg-st-l">近3天恢复</text><text class="eg-st-n">50</text></view>
+                </view>
+            </view>
+
+            <view class="eg-entry tap" hover-class="tap-hover" bindtap="showDemoTip" data-name="测点查询">
+                <view class="eg-entry-main">
+                    <view class="eg-entry-title"><text class="eg-ico">测</text><text>测点查询</text></view>
+                    <text class="eg-entry-desc">远程查看各表计测点数据，轻松溯源，告别现场抄表。</text>
+                </view>
+                <image class="eg-entry-art" src="/assets/images/entry-point.jpg" mode="aspectFit" />
+                <text class="eg-arrow eg-entry-arrow">›</text>
+            </view>
+        </block>
+    </view>
+</view>

@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/login/login",
+    "pages/energy/energy",
+    "pages/energy/carbon-report/carbon-report",
+    "pages/energy/report-center/report-center",
+    "pages/energy/consumption-report/consumption-report",
+    "pages/vpp/vpp",
+    "pages/microgrid/microgrid",
+    "pages/microgrid/strategy/strategy",
+    "pages/microgrid/detail/detail",
+    "pages/microgrid/report/report",
+    "pages/microgrid/forecast-detail/forecast-detail",
+    "pages/microgrid/monitor-detail/monitor-detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "天工智云",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7fa",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "resizable": true,
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,624 @@
+<view class="mg-page">
+    <view class="mg-header" style="padding-top: {{statusBarHeight}}px;">
+        <view class="mg-nav">
+            <view class="mg-nav-left">
+                <view class="mg-back" bindtap="goBack"><view class="mg-back-icon"></view></view>
+                <text class="mg-nav-title">{{title}}</text>
+            </view>
+            <view class="mg-nav-right">
+                <view class="mg-bell" bindtap="goMessages">
+                    <view class="mg-bell-icon"></view>
+                    <view class="mg-bell-dot" wx:if="{{unreadCount > 0}}"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="mg-subtabs">
+        <view class="mg-subtab {{subTab === item.key ? 'on' : ''}}" wx:for="{{subTabs}}" wx:key="key" data-key="{{item.key}}" bindtap="switchSubTab">
+            <text>{{item.label}}</text>
+        </view>
+    </view>
+
+    <view class="mg-content">
+        <!-- ================= 首页（概览） ================= -->
+            <!-- 微网面板 -->
+            <block wx:if="{{subTab === 'micro'}}">
+                <view class="mg-mode-strip">
+                    <view class="mg-mode-left">
+                        <view class="mg-plug"></view>
+                        <text class="mg-mode-text">{{micro.modeText}}</text>
+                    </view>
+                    <view class="mg-mode-weather">
+                        <view class="mg-sun"></view>
+                        <text class="mg-mode-temp">{{micro.weather}}</text>
+                    </view>
+                </view>
+                <view class="stat-time-row">
+                    <text class="stat-time-l">指标数据统计截止</text>
+                    <text class="stat-time-v">{{micro.statTime}}</text>
+                </view>
+
+                <view class="mg-card">
+                    <view class="mg-card-head">
+                    <view class="mg-sec-title">
+                        <view class="mg-sec-bar"></view><text>能量全景</text>
+                        <view class="mg-expand" bindtap="openMonitorDetail"><view class="mg-expand-arrow"></view></view>
+                    </view>
+                    <view class="fsw">
+                            <view class="fsw-i {{flowView === 'flow' ? 'on' : ''}}" data-v="flow" bindtap="switchFlowView"><text>能流</text></view>
+                            <view class="fsw-i {{flowView === 'monitor' ? 'on' : ''}}" data-v="monitor" bindtap="switchFlowView"><text>监控</text></view>
+                        </view>
+                    </view>
+
+                    <block wx:if="{{flowView === 'flow'}}">
+                        <view class="flow-canvas">
+                            <!-- 四条 L 形能量管道：灰底管 + 浅绿内管 + 流动亮段（对齐 mgminip-1 EnergyFlowPanel） -->
+                            <view class="fp-outer tl"></view>
+                            <view class="fp-inner tl"></view>
+                            <view class="fp-track fp-h tl-h"><view class="fp-run h-right"></view></view>
+                            <view class="fp-track fp-v tl-v"><view class="fp-run v-down"></view></view>
+
+                            <view class="fp-outer tr"></view>
+                            <view class="fp-inner tr"></view>
+                            <view class="fp-track fp-h tr-h"><view class="fp-run h-left"></view></view>
+                            <view class="fp-track fp-v tr-v"><view class="fp-run v-down"></view></view>
+
+                            <view class="fp-outer bl"></view>
+                            <view class="fp-inner bl"></view>
+                            <view class="fp-track fp-h bl-h"><view class="fp-run h-left"></view></view>
+                            <view class="fp-track fp-v bl-v"><view class="fp-run v-down"></view></view>
+
+                            <view class="fp-outer br"></view>
+                            <view class="fp-inner br"></view>
+                            <view class="fp-track fp-h br-h"><view class="fp-run h-right"></view></view>
+                            <view class="fp-track fp-v br-v"><view class="fp-run v-down"></view></view>
+
+                            <!-- 中心微网节点 -->
+                            <view class="flow-center">
+                                <view class="flow-ping"></view>
+                                <view class="flow-hub"><text>微网</text></view>
+                            </view>
+
+                            <!-- 四角节点：图标块 + 名称 -->
+                            <view class="flow-node n-tl">
+                                <view class="fn-tile amber"><text>光</text></view>
+                                <text class="fn-label">光伏</text>
+                            </view>
+                            <view class="flow-node n-tr">
+                                <view class="fn-tile sky"><text>网</text></view>
+                                <text class="fn-label">电网</text>
+                            </view>
+                            <view class="flow-node n-bl">
+                                <view class="fn-tile emerald"><text>储</text></view>
+                                <text class="fn-label">储能</text>
+                            </view>
+                            <view class="flow-node n-br">
+                                <view class="fn-tile violet"><text>荷</text></view>
+                                <text class="fn-label">负载</text>
+                            </view>
+
+                            <!-- 读数：上方一行小标签 + 下方粗体数值 -->
+                            <view class="fn-info i-tl">
+                                <text class="fn-sub">发电</text>
+                                <view class="fn-val"><text class="fn-n amber">{{micro.flow.pv}}</text><text class="fn-u">kW</text></view>
+                            </view>
+                            <view class="fn-info i-tr">
+                                <text class="fn-sub">下网</text>
+                                <view class="fn-val"><text class="fn-n sky">{{micro.flow.grid}}</text><text class="fn-u">kW</text></view>
+                            </view>
+                            <view class="fn-info i-bl">
+                                <text class="fn-sub">SOC {{micro.flow.soc}}%</text>
+                                <view class="fn-val"><text class="fn-pre emerald">充电</text><text class="fn-n emerald">{{micro.flow.ess}}</text><text class="fn-u">kW</text></view>
+                            </view>
+                            <view class="fn-info i-br">
+                                <text class="fn-sub">用电</text>
+                                <view class="fn-val"><text class="fn-n violet">{{micro.flow.load}}</text><text class="fn-u">kW</text></view>
+                            </view>
+                        </view>
+                        <view class="flow-time-row"><text>最新数据时间 {{micro.dataTime}}</text></view>
+                        <text class="mg-note">瞬时功率仅供参考，时段趋势请切换「监控」查看</text>
+                    </block>
+
+                    <block wx:else>
+                        <view class="mon-legend">
+                            <text class="mon-lg-prefix">关键指标：</text>
+                            <view class="mon-lg"><view class="mon-lg-dot" style="border-color: #2f8fef;"></view><text>储能SOC</text></view>
+                            <view class="mon-lg"><view class="mon-lg-dot" style="border-color: #16a34a;"></view><text>电网功率</text></view>
+                            <text class="mon-lg-prefix">参考数据：</text>
+                            <view class="mon-lg"><view class="mon-lg-dot" style="border-color: #8b5cf6;"></view><text>储能功率</text></view>
+                            <view class="mon-lg"><view class="mon-lg-dot" style="border-color: #f59e0b;"></view><text>光伏发电功率</text></view>
+                            <view class="mon-lg"><view class="mon-lg-dot" style="border-color: #f87171;"></view><text>总负荷功率</text></view>
+                        </view>
+                        <view class="mon-chart">
+                            <view class="mon-yaxis"><text>1,500</text><text>1,000</text><text>500</text><text>0</text><text>-500</text><text>-1,000</text></view>
+                            <view class="mon-plot">
+                                <view class="mon-gline dashed" style="top: 14%;"></view>
+                                <view class="mon-gline dashed" style="top: 38%;"></view>
+                                <view class="mon-seg ess" wx:for="{{monitorLines.ess}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                                <view class="mon-seg load" wx:for="{{monitorLines.load}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                                <view class="mon-seg pv" wx:for="{{monitorLines.pv}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                                <view class="mon-seg grid" wx:for="{{monitorLines.grid}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                                <view class="mon-seg soc" wx:for="{{monitorLines.soc}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                            </view>
+                            <view class="mon-yaxis right"><text>100</text><text>80</text><text>60</text><text>40</text><text>20</text><text>0</text></view>
+                        </view>
+                        <view class="mon-x"><text>24:00</text><text>01:00</text><text>02:00</text><text>03:00</text><text>04:00</text><text>05:00</text><text>06:00</text></view>
+                        <view class="mon-slider">
+                            <view class="mon-slider-fill"></view>
+                            <view class="mon-slider-handle left"></view>
+                            <view class="mon-slider-handle right"></view>
+                        </view>
+                        <view class="flow-time-row"><text>最新数据时间 {{micro.dataTime}}</text></view>
+                        <text class="mg-note">建议点击放大按钮后横屏查看</text>
+                    </block>
+                </view>
+
+                <view class="mg-card">
+                    <view class="mg-sec-title"><view class="mg-sec-bar"></view><text>微网收益</text></view>
+                    <view class="stat-grid">
+                        <view class="stat-cell" wx:for="{{micro.revenues}}" wx:key="l">
+                            <text class="stat-l">{{item.l}}</text>
+                            <view class="stat-v"><text class="stat-n {{item.tone}}">{{item.v}}</text><text class="stat-u">{{item.u}}</text></view>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="mg-card">
+                    <view class="mg-sec-title"><view class="mg-sec-bar amber"></view><text>今日供电</text></view>
+                    <view class="stat-grid">
+                        <view class="stat-cell" wx:for="{{micro.supply}}" wx:key="l">
+                            <text class="stat-l">{{item.l}}</text>
+                            <view class="stat-v"><text class="stat-n {{item.tone}}">{{item.v}}</text><text class="stat-u">{{item.u}}</text></view>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="mg-card">
+                    <view class="mg-sec-title"><view class="mg-sec-bar violet"></view><text>今日用电</text></view>
+                    <view class="stat-grid">
+                        <view class="stat-cell" wx:for="{{micro.consumption}}" wx:key="l">
+                            <text class="stat-l">{{item.l}}</text>
+                            <view class="stat-v"><text class="stat-n {{item.tone}}">{{item.v}}</text><text class="stat-u">{{item.u}}</text></view>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="mg-card">
+                    <view class="mg-sec-title"><view class="mg-sec-bar teal"></view><text>社会贡献</text></view>
+                    <view class="soc-grid">
+                        <view class="soc-tile {{item.theme}}" wx:for="{{micro.social}}" wx:key="l">
+                            <text class="soc-l">{{item.l}}</text>
+                            <text class="soc-n">{{item.v}}</text>
+                            <text class="soc-u">{{item.u}}</text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+
+            <!-- 预测算法（原电网 tab） -->
+            <block wx:if="{{subTab === 'forecast'}}">
+                <view class="fc-card {{card.tone}}" wx:for="{{forecastCards}}" wx:for-item="card" wx:key="type" data-type="{{card.type}}" bindtap="openForecastDetail">
+                    <view class="fc-head">
+                        <view class="fc-title-wrap">
+                            <text class="fc-title">{{card.title}}</text>
+                            <text class="fc-sub">{{card.sub}}</text>
+                        </view>
+                        <view class="fc-tag {{card.tone}}"><text>{{card.icon}}</text></view>
+                    </view>
+                    <view class="fc-val"><text class="fc-n {{card.small ? 'sm' : ''}}">{{card.value}}</text><text class="fc-u">{{card.unit}}</text></view>
+                    <view class="fc-spark {{card.tone}}">
+                        <view class="fc-spark-area">
+                            <view class="fc-spark-col" wx:for="{{card.spark}}" wx:for-item="bar" wx:key="index" style="height: {{bar}}%;"></view>
+                        </view>
+                        <view class="fc-spark-seg" wx:for="{{card.sparkLine}}" wx:for-item="seg" wx:key="index" style="left: {{seg.l}}; top: {{seg.t}}; width: {{seg.w}}; transform: translate(-50%, -50%) rotate({{seg.r}});"></view>
+                    </view>
+                    <view class="fc-meta">
+                        <text class="fc-meta-l">{{card.metaLabel}}</text>
+                        <text class="fc-meta-v">{{card.metaValue}}</text>
+                    </view>
+                    <view class="fc-foot"><text>点击横屏查看预测曲线详情</text><text class="fc-arrow">›</text></view>
+                </view>
+            </block>
+
+            <!-- 天盈AI（原智能策略，自定义 tab 与独立头部） -->
+            <block wx:if="{{subTab === 'strategy'}}">
+                <view class="ai-hero">
+                    <view class="ai-hero-mark"><view class="ai-star big"></view><text>AI</text></view>
+                    <view class="ai-hero-txt">
+                        <text class="ai-hero-title">天盈 AI 智能排程</text>
+                        <text class="ai-hero-sub">结合预测与电价自动生成运行策略</text>
+                    </view>
+                </view>
+                <view class="st-embed">
+                    <view class="st-date" bindtap="changeStDate">
+                        <text class="st-date-text">{{stDate}}</text>
+                        <view class="st-cal"><view class="st-cal-top"></view><view class="st-cal-body"></view></view>
+                    </view>
+
+                    <view class="st-card">
+                        <view class="st-card-head">
+                            <text class="st-card-title">AI排程</text>
+                            <view class="st-switch {{aiEnabled ? 'on' : ''}}" catchtap="toggleAi"><view class="st-knob"></view></view>
+                        </view>
+                        <view class="st-table">
+                            <view class="st-tr st-th">
+                                <text class="st-td st-no">编号</text>
+                                <text class="st-td st-time">策略运行时间</text>
+                                <text class="st-td st-strat">运行策略</text>
+                            </view>
+                            <view class="st-tr" wx:for="{{aiRows}}" wx:key="no" data-slot="{{index}}" bindtap="openAiRow">
+                                <text class="st-td st-no">{{item.no}}</text>
+                                <text class="st-td st-time">{{item.time}}</text>
+                                <view class="st-td st-strat">
+                                    <text wx:if="{{!item.ai}}" class="st-strat-text">{{item.strategy}}</text>
+                                    <text wx:else class="st-strat-ai">{{item.strategy}}</text>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="st-card-foot">
+                            <view class="st-btn" bindtap="viewAiDetail"><text>查看详情</text></view>
+                        </view>
+                    </view>
+
+                    <view class="st-card" wx:for="{{groups}}" wx:key="id" wx:for-index="gIdx">
+                        <view class="st-card-head">
+                            <text class="st-card-title">{{item.name}}</text>
+                            <view class="st-switch {{item.enabled ? 'on' : ''}}" data-idx="{{gIdx}}" catchtap="toggleGroup"><view class="st-knob"></view></view>
+                        </view>
+                        <view class="st-table">
+                            <view class="st-tr st-th">
+                                <text class="st-td st-no">编号</text>
+                                <text class="st-td st-time">策略运行时间</text>
+                                <text class="st-td st-strat">运行策略</text>
+                            </view>
+                            <view class="st-tr" wx:for="{{item.rows}}" wx:for-item="row" wx:for-index="rIdx" wx:key="no" data-idx="{{gIdx}}" data-slot="{{rIdx}}" data-name="{{item.name}}" bindtap="openWeatherRow">
+                                <text class="st-td st-no">{{row.no}}</text>
+                                <text class="st-td st-time">{{row.time}}</text>
+                                <view class="st-td st-strat">
+                                    <text class="st-strat-text">{{row.strategy}}</text>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="st-card-foot">
+                            <view class="st-btn" data-idx="{{gIdx}}" bindtap="viewWeatherDetail"><text>查看详情</text></view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+
+            <!-- 天盈AI（原策略运行，与微网/电网平级 tab） -->
+            <block wx:if="{{subTab === 'report'}}">
+                <view class="rp-embed">
+                    <view class="rp-month-bar">
+                        <view class="rp-m-arrow" bindtap="prevMonth"><view class="rp-chev left"></view></view>
+                        <view class="rp-m-pill">
+                            <text>{{month}}</text>
+                            <view class="rp-cal"><view class="rp-cal-top"></view><view class="rp-cal-body"></view></view>
+                        </view>
+                        <view class="rp-m-arrow" bindtap="nextMonth"><view class="rp-chev right"></view></view>
+                    </view>
+
+                    <view class="rp-card">
+                        <view class="rp-top-row">
+                            <text class="rp-h1">天盈AI运行收益</text>
+                            <text class="rp-pill">AI 运行 21 天</text>
+                        </view>
+                        <view class="rp-big-row">
+                            <text class="rp-big">8.45</text>
+                            <text class="rp-big-u">万元</text>
+                        </view>
+                        <view class="rp-kpi2">
+                            <view class="rp-kpi2-i">
+                                <view class="rp-kpi2-top">
+                                    <text class="rp-l">AI提升收益</text>
+                                    <text class="rp-delta up">+11.98%</text>
+                                </view>
+                                <text class="rp-kv">9034.64元</text>
+                            </view>
+                            <view class="rp-kpi2-i">
+                                <view class="rp-kpi2-top">
+                                    <text class="rp-l">综合度电成本</text>
+                                    <text class="rp-delta down">-0.0267</text>
+                                </view>
+                                <text class="rp-kv">0.4416元/kWh</text>
+                            </view>
+                        </view>
+                        <view class="rp-share-labels">
+                            <text>光伏 49.77%</text>
+                            <text>储能 50.23%</text>
+                        </view>
+                        <view class="rp-share-bar">
+                            <view class="rp-share-pv"></view>
+                            <view class="rp-share-ess"></view>
+                        </view>
+                        <view class="rp-share-sub">
+                            <text>消纳率 + 入储 + 限电止损</text>
+                            <text>利用率 + 充放电量</text>
+                        </view>
+                    </view>
+
+                    <view class="rp-card">
+                        <view class="rp-sec-head">
+                            <view class="rp-sec-title">
+                                <view class="rp-sec-ic green"><text>伏</text></view>
+                                <text>光伏收益</text>
+                            </view>
+                            <view class="rp-sec-val">
+                                <text class="rp-sec-tag">总收益</text>
+                                <view class="rp-sec-v"><text class="rp-sec-n">4.2</text><text class="rp-sec-u">万元</text></view>
+                            </view>
+                        </view>
+                        <view class="rp-subcard">
+                            <view class="rp-sub-left">
+                                <text class="rp-l">光伏消纳率</text>
+                                <text class="rp-sub-big">88.39%</text>
+                            </view>
+                            <view class="rp-sub-right">
+                                <text class="rp-delta down big">-4.76%</text>
+                                <text class="rp-base">基准 93.15%</text>
+                            </view>
+                        </view>
+                        <view class="rp-grid3">
+                            <view class="rp-cell" wx:for="{{pvCells}}" wx:key="label">
+                                <text class="rp-cell-l">{{item.label}}</text>
+                                <view class="rp-cell-v"><text class="rp-cell-n">{{item.value}}</text><text class="rp-cell-u">{{item.unit}}</text></view>
+                                <text class="rp-delta {{item.dir}}">{{item.delta}}</text>
+                                <text class="rp-base">基准 {{item.base}}</text>
+                            </view>
+                        </view>
+                    </view>
+
+                    <view class="rp-card">
+                        <view class="rp-sec-head">
+                            <view class="rp-sec-title">
+                                <view class="rp-sec-ic purple"><text>储</text></view>
+                                <text>储能收益</text>
+                            </view>
+                            <view class="rp-sec-val">
+                                <text class="rp-sec-tag">总收益</text>
+                                <view class="rp-sec-v"><text class="rp-sec-n">4.24</text><text class="rp-sec-u">万元</text></view>
+                            </view>
+                        </view>
+                        <view class="rp-subcard">
+                            <view class="rp-sub-left">
+                                <text class="rp-l">储能利用率</text>
+                                <text class="rp-sub-big">3218.23%</text>
+                            </view>
+                            <view class="rp-sub-right">
+                                <text class="rp-delta up big">+1315.04%</text>
+                                <text class="rp-base">基准 1903.19%</text>
+                            </view>
+                        </view>
+                        <view class="rp-grid2">
+                            <view class="rp-cell" wx:for="{{essCells}}" wx:key="label">
+                                <view class="rp-cell-top">
+                                    <text class="rp-cell-l">{{item.label}}</text>
+                                    <text class="rp-delta {{item.dir}}">{{item.delta}}</text>
+                                </view>
+                                <view class="rp-cell-v"><text class="rp-cell-n">{{item.value}}</text><text class="rp-cell-u">{{item.unit}}</text></view>
+                                <text class="rp-base">基准 {{item.base}}</text>
+                            </view>
+                        </view>
+                    </view>
+
+                    <view class="rp-card">
+                        <text class="rp-chart-title">本月运行策略收益统计</text>
+                        <view class="rp-legend">
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #2f7bf6;"></view><text>模拟策略收益</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #5fd0b0;"></view><text>当日实际收益</text></view>
+                        </view>
+                        <view class="rp-chart">
+                            <view class="rp-yaxis">
+                                <text>12000</text><text>10000</text><text>8000</text><text>6000</text><text>4000</text><text>2000</text><text>0</text>
+                            </view>
+                            <view class="rp-plot rp-h220">
+                                <view class="rp-gline" style="top: 0rpx;"></view>
+                                <view class="rp-gline" style="top: 33rpx;"></view>
+                                <view class="rp-gline" style="top: 66rpx;"></view>
+                                <view class="rp-gline" style="top: 99rpx;"></view>
+                                <view class="rp-gline" style="top: 132rpx;"></view>
+                                <view class="rp-gline" style="top: 165rpx;"></view>
+                                <view class="rp-gline" style="top: 198rpx;"></view>
+                                <view class="rp-gline" style="top: 220rpx;"></view>
+                                <view class="rp-bars">
+                                    <view class="rp-group {{selRev === index ? 'sel' : ''}}" wx:for="{{revGroups}}" wx:key="day" data-idx="{{index}}" bindtap="tapRev">
+                                        <view class="rp-bar" style="height: {{item.hSim}}rpx; background: #2f7bf6;"></view>
+                                        <view class="rp-bar" style="height: {{item.hAct}}rpx; background: #5fd0b0;"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="rp-xaxis"><text wx:for="{{days}}" wx:key="*this">{{item}}</text></view>
+                        <view class="rp-sel" wx:if="{{revSelText}}"><text>{{revSelText}}</text></view>
+                        <view class="rp-tipbar"><text>点按上方柱形图即可锁定显示每日精准收益</text></view>
+                        <view class="rp-chart-foot">
+                            <text>按住图表左右拖动查看全月 · 点击柱形锁定当日详情</text>
+                            <view class="rp-expand"></view>
+                        </view>
+                    </view>
+
+                    <view class="rp-card">
+                        <text class="rp-chart-title">AI策略光伏数据评估</text>
+                        <view class="rp-legend">
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #0f9d8f;"></view><text>模拟策略消纳率</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #86efc4;"></view><text>当日实际消纳率</text></view>
+                        </view>
+                        <view class="rp-chart">
+                            <view class="rp-yunit"><text>%</text></view>
+                            <view class="rp-yaxis">
+                                <text>100</text><text>80</text><text>60</text><text>40</text><text>20</text><text>0</text>
+                            </view>
+                            <view class="rp-plot rp-h200">
+                                <view class="rp-gline" style="top: 0rpx;"></view>
+                                <view class="rp-gline" style="top: 40rpx;"></view>
+                                <view class="rp-gline" style="top: 80rpx;"></view>
+                                <view class="rp-gline" style="top: 120rpx;"></view>
+                                <view class="rp-gline" style="top: 160rpx;"></view>
+                                <view class="rp-gline" style="top: 200rpx;"></view>
+                                <view class="rp-bars">
+                                    <view class="rp-group {{selPv === index ? 'sel' : ''}}" wx:for="{{pvGroups}}" wx:key="day" data-idx="{{index}}" bindtap="tapPv">
+                                        <view class="rp-bar" style="height: {{item.hSim}}rpx; background: #0f9d8f;"></view>
+                                        <view class="rp-bar" style="height: {{item.hAct}}rpx; background: #86efc4;"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="rp-xaxis"><text wx:for="{{days}}" wx:key="*this">{{item}}</text></view>
+                        <view class="rp-sel" wx:if="{{pvSelText}}"><text>{{pvSelText}}</text></view>
+                        <view class="rp-tipbar"><text>点按上方柱形图即可锁定显示每日精准收益</text></view>
+                        <view class="rp-chart-foot">
+                            <text>按住图表左右拖动查看全月 · 点击柱形锁定当日详情</text>
+                            <view class="rp-expand"></view>
+                        </view>
+                    </view>
+
+                    <view class="rp-card">
+                        <text class="rp-chart-title">本月运行策略储能充放电统计</text>
+                        <view class="rp-legend wrap">
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #2f7bf6;"></view><text>模拟策略放电</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #5b5bf0;"></view><text>当日实际放电</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #17c4e8;"></view><text>模拟策略充电</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #b95ef2;"></view><text>当日实际充电</text></view>
+                        </view>
+                        <view class="rp-ess-head">
+                            <text class="rp-ess-unit">kWh</text>
+                        </view>
+                        <view class="rp-ess-chart">
+                            <view class="rp-yaxis">
+                                <text>6000</text><text>4000</text><text>2000</text><text>0</text><text>2000</text><text>4000</text><text>6000</text>
+                            </view>
+                            <view class="rp-ess-plot">
+                                <view class="rp-gline" style="top: 0rpx;"></view>
+                                <view class="rp-gline" style="top: 50rpx;"></view>
+                                <view class="rp-gline" style="top: 100rpx;"></view>
+                                <view class="rp-ess-zero" style="top: 150rpx;"></view>
+                                <view class="rp-gline" style="top: 200rpx;"></view>
+                                <view class="rp-gline" style="top: 250rpx;"></view>
+                                <view class="rp-gline" style="top: 300rpx;"></view>
+                                <view class="rp-ess-group {{selEss === index ? 'sel' : ''}}" wx:for="{{essGroups}}" wx:key="day" style="left: {{item.left}}rpx;" data-idx="{{index}}" bindtap="tapEss">
+                                    <view class="rp-ess-bar" style="height: {{item.hSimDis}}rpx; bottom: 150rpx; left: 10rpx; background: #2f7bf6;"></view>
+                                    <view class="rp-ess-bar" style="height: {{item.hActDis}}rpx; bottom: 150rpx; left: 32rpx; background: #5b5bf0;"></view>
+                                    <view class="rp-ess-bar" style="height: {{item.hSimChg}}rpx; top: 150rpx; left: 10rpx; background: #17c4e8;"></view>
+                                    <view class="rp-ess-bar" style="height: {{item.hActChg}}rpx; top: 150rpx; left: 32rpx; background: #b95ef2;"></view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="rp-xaxis"><text wx:for="{{days}}" wx:key="*this">{{item}}</text></view>
+                        <view class="rp-sel" wx:if="{{essSelText}}"><text>{{essSelText}}</text></view>
+                        <view class="rp-tipbar"><text>点按上方柱形图即可锁定显示每日精准收益</text></view>
+                        <view class="rp-chart-foot">
+                            <text>按住图表左右拖动查看全月 · 点击柱形锁定当日详情</text>
+                            <view class="rp-expand"></view>
+                        </view>
+                    </view>
+
+                    <view class="rp-card">
+                        <text class="rp-chart-title">每日储能充放均价与套利</text>
+                        <view class="rp-legend wrap">
+                            <view class="rp-lg"><view class="rp-lg-dot" style="background: #f59e0b;"></view><text>实际充放价差</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot round" style="background: #e879f9;"></view><text>充电成本</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot round" style="background: #f472b6;"></view><text>模拟充电成本</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot round" style="background: #8b5cf6;"></view><text>当日平均放电电价</text></view>
+                            <view class="rp-lg"><view class="rp-lg-dot round" style="background: #22d3ee;"></view><text>模拟放电电价</text></view>
+                        </view>
+                        <view class="rp-price-unit"><text>元/kWh</text></view>
+                        <view class="rp-price-chart">
+                            <view class="rp-yaxis">
+                                <text>2</text><text>1.50</text><text>1</text><text>0.50</text><text>0</text>
+                            </view>
+                            <view class="rp-price-plot">
+                                <view class="rp-gline" style="top: 0rpx;"></view>
+                                <view class="rp-gline" style="top: 65rpx;"></view>
+                                <view class="rp-gline" style="top: 130rpx;"></view>
+                                <view class="rp-gline" style="top: 195rpx;"></view>
+                                <view class="rp-gline" style="top: 260rpx;"></view>
+                                <view class="rp-price-bar" wx:for="{{priceBars}}" wx:key="left" style="left: {{item.left}}rpx; height: {{item.h}}rpx;"></view>
+                                <view wx:for="{{priceLines}}" wx:for-item="ln" wx:key="name">
+                                    <view class="rp-line" wx:for="{{ln.segments}}" wx:for-item="seg" wx:key="left" style="left: {{seg.left}}rpx; top: {{seg.top}}rpx; width: {{seg.width}}rpx; transform: rotate({{seg.deg}}deg); background: {{ln.color}};"></view>
+                                    <view class="rp-line-dot" wx:for="{{ln.dots}}" wx:for-item="dot" wx:key="left" style="left: {{dot.left}}rpx; top: {{dot.top}}rpx; border-color: {{ln.color}};"></view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="rp-xaxis"><text wx:for="{{days}}" wx:key="*this">{{item}}</text></view>
+                        <view class="rp-tipbar"><text>点按上方柱形图即可锁定显示每日精准收益</text></view>
+                        <view class="rp-chart-foot">
+                            <text>按住图表左右拖动查看全月 · 点击柱形锁定当日详情</text>
+                            <view class="rp-expand"></view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+
+            <!-- 光伏 / 储能 / 充电站 通用面板（保留备用） -->
+            <block wx:if="{{subTab === 'pv' || subTab === 'ess' || subTab === 'ev'}}">
+                <view class="mg-card">
+                    <view class="mg-sec-title"><view class="mg-sec-bar {{panel.overviewAccent}}"></view><text>{{panel.overviewTitle}}</text></view>
+                    <view class="stat-grid stat-grid-top">
+                        <view class="stat-cell" wx:for="{{panel.overview}}" wx:key="l">
+                            <text class="stat-l">{{item.l}}</text>
+                            <view class="stat-v"><text class="stat-n {{item.tone}}">{{item.v}}</text><text class="stat-u">{{item.u}}</text></view>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="mg-card" wx:if="{{panel.deviceStats}}">
+                    <view class="mg-sec-title"><view class="mg-sec-bar slate"></view><text>{{panel.deviceTitle}}</text></view>
+                    <view class="stat-grid stat-grid-top">
+                        <view class="stat-cell" wx:for="{{panel.deviceStats}}" wx:key="l">
+                            <text class="stat-l">{{item.l}}</text>
+                            <view class="stat-v"><text class="stat-n">{{item.v}}</text><text class="stat-u">{{item.u}}</text></view>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="mg-card">
+                    <view class="mg-card-head">
+                        <view class="mg-sec-title"><view class="mg-sec-bar {{panel.accent}}"></view><text>{{panel.mainTitle}}</text></view>
+                        <view class="period-switch">
+                            <view class="psw-i {{period === item.key ? 'on' : ''}}" wx:for="{{periods}}" wx:key="key" data-p="{{item.key}}" bindtap="switchPeriod"><text>{{item.label}}</text></view>
+                        </view>
+                    </view>
+
+                    <view class="date-bar">
+                        <view class="date-arrow" data-delta="-1" bindtap="shiftDate"><view class="chev left"></view></view>
+                        <view class="date-mid">
+                            <text class="date-text">{{date}}</text>
+                            <view class="cal-ico"><view class="cal-top"></view><view class="cal-body"></view></view>
+                        </view>
+                        <view class="date-arrow" data-delta="1" bindtap="shiftDate"><view class="chev right"></view></view>
+                    </view>
+
+                    <view class="stat-grid stat-grid-top">
+                        <view class="stat-cell" wx:for="{{panel.stats}}" wx:key="l">
+                            <text class="stat-l">{{item.l}}</text>
+                            <view class="stat-v"><text class="stat-n {{item.tone}}">{{item.v}}</text><text class="stat-u">{{item.u}}</text></view>
+                        </view>
+                    </view>
+
+                    <view class="running-box">
+                        <text class="running-title">运行情况</text>
+                        <view class="run-plot">
+                            <view class="run-gline" style="top: 0rpx;"></view>
+                            <view class="run-gline" style="top: 67rpx;"></view>
+                            <view class="run-gline" style="top: 134rpx;"></view>
+                            <view class="run-gline" style="top: 200rpx;"></view>
+                            <view class="run-bars">
+                                <view class="run-group" wx:for="{{panel.chart}}" wx:key="index">
+                                    <view class="run-bar" style="height: {{item.ha}}rpx; background: {{panel.seriesA.color}};"></view>
+                                    <view wx:if="{{panel.hasB}}" class="run-bar" style="height: {{item.hb}}rpx; background: {{panel.seriesB.color}};"></view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="run-x">
+                            <text wx:for="{{xLabels12}}" wx:key="*this">{{item}}</text>
+                        </view>
+                        <view class="mg-legend">
+                            <view class="lg"><view class="lg-dot" style="background: {{panel.seriesA.color}};"></view><text>{{panel.seriesA.label}}</text></view>
+                            <view class="lg" wx:if="{{panel.hasB}}"><view class="lg-dot" style="background: {{panel.seriesB.color}};"></view><text>{{panel.seriesB.label}}</text></view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+    </view>
+</view>

@@ -1,0 +1,48 @@
+<view class="fd-page fd-{{type}}">
+    <view class="fd-head" bindtap="goBack">
+        <view class="fd-back-icon"></view>
+        <text class="fd-title">{{title}}</text>
+    </view>
+
+    <view class="fd-meta">
+        <text class="fd-yunit">{{yUnit}}</text>
+        <view class="fd-legend">
+            <view class="fd-lg" wx:for="{{legend}}" wx:key="text">
+                <view class="fd-lg-line {{item.dash ? 'dash' : ''}} {{item.dot ? 'dot' : ''}}" style="border-color: {{item.color}};"></view>
+                <text>{{item.text}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="fd-chart">
+        <view class="fd-yaxis" style="height: {{plotH}}rpx;">
+            <text wx:for="{{yLabels}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="fd-plot" style="height: {{plotH}}rpx;">
+            <view class="fd-gridline" wx:for="{{gridLines}}" wx:key="*this" style="top: {{item}}%;"></view>
+
+            <view class="fd-seg a" wx:for="{{segA}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+            <view class="fd-seg f" wx:for="{{segF}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+            <view class="fd-seg a2" wx:if="{{type === 'price'}}" wx:for="{{segA2}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+            <view class="fd-seg f2" wx:if="{{type === 'price'}}" wx:for="{{segF2}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+
+            <view class="fd-dot a" wx:for="{{dotsA}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}};"></view>
+            <view class="fd-dot a2" wx:if="{{type === 'price'}}" wx:for="{{dotsA2}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}};"></view>
+
+            <view class="fd-hits">
+                <view class="fd-hit" wx:for="{{hitCols}}" wx:key="index" data-idx="{{item.idx}}" bindtap="onTapPoint"></view>
+            </view>
+
+            <view class="fd-cursor" wx:if="{{cursor !== null}}" style="left: {{cursor}}%;"></view>
+            <view class="fd-tip" wx:if="{{tip}}" style="left: {{tip.left}}%;">
+                <text class="fd-tip-time">{{tip.time}}</text>
+                <view class="fd-tip-row" wx:for="{{tip.rows}}" wx:key="text">
+                    <view class="fd-tip-dot" style="background: {{item.color}};"></view>
+                    <text>{{item.text}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="fd-xaxis"><text wx:for="{{xLabels}}" wx:key="*this">{{item}}</text></view>
+</view>

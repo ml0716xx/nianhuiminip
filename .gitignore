@@ -1,0 +1,12 @@
+# 依赖与构建产物（可由 package.json 重新安装/构建）
+node_modules/
+miniprogram_npm/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+
+# WorkBuddy 本地元数据
+.workbuddy/
+*.privacy.json

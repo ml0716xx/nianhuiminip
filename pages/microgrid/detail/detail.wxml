@@ -1,0 +1,84 @@
+<view class="dt-page">
+    <view class="dt-current">
+        <view class="dt-current-l">
+            <text class="dt-cur-label">当前策略</text>
+            <text class="dt-cur-name">{{typeName}}</text>
+        </view>
+        <view class="dt-switch {{enabled ? 'on' : ''}}" bindtap="toggleEnabled">
+            <view class="dt-knob"></view>
+        </view>
+    </view>
+
+    <view class="dt-card">
+        <view class="dt-slot" wx:for="{{slots}}" wx:key="key">
+            <view class="dt-slot-head" data-idx="{{index}}" bindtap="tapSlot">
+                <view class="dt-slot-title">
+                    <text class="dt-slot-name">{{item.name}}</text>
+                    <text class="dt-slot-time">{{item.time}}</text>
+                    <text wx:if="{{item.active}}" class="dt-live">正在生效</text>
+                </view>
+                <view class="dt-chev {{item.expanded ? 'up' : ''}}"></view>
+            </view>
+
+            <view class="dt-slot-body" wx:if="{{item.expanded}}">
+                <view class="dt-params">
+                    <view class="dt-param">
+                        <text class="dt-p-l">充电预留容量</text>
+                        <text class="dt-p-v">{{item.charge}}</text>
+                    </view>
+                    <view class="dt-param">
+                        <text class="dt-p-l">放电预留容量</text>
+                        <text class="dt-p-v">{{item.discharge}}</text>
+                    </view>
+                    <view class="dt-param full">
+                        <text class="dt-p-l">逆流阈值</text>
+                        <text class="dt-p-v">{{item.reverse}}</text>
+                    </view>
+                </view>
+
+                <block wx:if="{{item.isAi}}">
+                    <view class="dt-ai">
+                        <view class="dt-ai-head">
+                            <view class="dt-ai-ico"><text>AI</text></view>
+                            <text class="dt-ai-title">AI 智能算法排程进行中...</text>
+                        </view>
+                        <view class="dt-ai-body">
+                            <view class="dt-q {{q.current ? 'current' : ''}}" wx:for="{{visibleQuarters}}" wx:for-item="q" wx:key="time" data-q="{{index}}" bindtap="pickQuarter">
+                                <view class="dt-q-head">
+                                    <text class="dt-q-time">{{q.time}}</text>
+                                    <text wx:if="{{q.current}}" class="dt-q-now">当前时段</text>
+                                </view>
+                                <view class="dt-q-row">
+                                    <text class="dt-q-label">策略1</text>
+                                    <text class="dt-q-tag blue">{{q.s1}}</text>
+                                    <text class="dt-q-val">{{q.s1Val}}</text>
+                                </view>
+                                <view class="dt-q-row">
+                                    <text class="dt-q-label">策略2</text>
+                                    <text class="dt-q-tag green">{{q.s2}}</text>
+                                    <text class="dt-q-val">{{q.s2Val}}</text>
+                                </view>
+                            </view>
+                            <view class="dt-more" bindtap="toggleAllQuarters">
+                                <text>{{showAll ? '收起' : '查看全部'}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="dt-slot-foot">
+                        <text class="dt-foot-label">策略3</text>
+                        <text class="dt-foot-tag">需量控制</text>
+                        <text class="dt-foot-val">允许充电偏移量 890kW</text>
+                    </view>
+                </block>
+
+                <view wx:else class="dt-strat-list">
+                    <view class="dt-strat-row" wx:for="{{item.rows}}" wx:for-item="r" wx:key="label">
+                        <text class="dt-q-label">{{r.label}}</text>
+                        <text class="dt-q-tag {{r.cls}}">{{r.tag}}</text>
+                        <text class="dt-q-val">{{r.val}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,68 @@
+<view class="md-page">
+    <view class="md-top">
+        <view class="md-back" bindtap="goBack"><view class="md-back-icon"></view></view>
+        <text class="md-title">能量全景</text>
+        <view class="md-expand-ico"><view class="md-expand-arrow"></view></view>
+        <view class="md-date">
+            <view class="md-date-arrow" data-delta="-1" bindtap="shiftDate"><view class="md-chev left"></view></view>
+            <text class="md-date-text">{{date}}</text>
+            <view class="md-cal"><view class="md-cal-top"></view><view class="md-cal-body"></view></view>
+            <view class="md-date-arrow" data-delta="1" bindtap="shiftDate"><view class="md-chev right"></view></view>
+        </view>
+        <view class="md-spacer"></view>
+        <view class="fsw">
+            <view class="fsw-i"><text>能流</text></view>
+            <view class="fsw-i on"><text>监控</text></view>
+        </view>
+    </view>
+
+    <view class="md-legend">
+        <text class="md-lg-prefix">关键指标：</text>
+        <view class="md-lg" wx:for="{{series}}" wx:key="key" wx:if="{{item.group === 'key'}}">
+            <view class="md-lg-dot" style="border-color: {{item.color}};"></view><text>{{item.label}}</text>
+        </view>
+        <text class="md-lg-prefix">参考数据：</text>
+        <view class="md-lg" wx:for="{{series}}" wx:key="key" wx:if="{{item.group === 'ref'}}">
+            <view class="md-lg-dot" style="border-color: {{item.color}};"></view><text>{{item.label}}</text>
+        </view>
+    </view>
+
+    <view class="md-chart">
+        <view class="md-yaxis" style="height: {{plotH}}rpx;"><text wx:for="{{yLeft}}" wx:key="*this">{{item}}</text></view>
+        <view class="md-plot" style="height: {{plotH}}rpx;">
+            <view class="md-gline" wx:for="{{refTops}}" wx:key="*this" style="top: {{item}}%;"></view>
+            <view class="md-gridline" style="top: 25%;"></view>
+            <view class="md-gridline" style="top: 50%;"></view>
+            <view class="md-gridline" style="top: 75%;"></view>
+
+            <view class="md-seg ess" wx:for="{{lines.ess}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+            <view class="md-seg load" wx:for="{{lines.load}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+            <view class="md-seg pv" wx:for="{{lines.pv}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+            <view class="md-seg grid" wx:for="{{lines.grid}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+            <view class="md-seg soc" wx:for="{{lines.soc}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+
+            <view class="md-hits">
+                <view class="md-hit" wx:for="{{hitCols}}" wx:key="index" data-idx="{{item.idx}}" bindtap="onTapPoint"></view>
+            </view>
+
+            <view class="md-tip" wx:if="{{tip}}" style="left: {{tip.left}}%;">
+                <text class="md-tip-time">{{tip.time}}</text>
+                <view class="md-tip-row" wx:for="{{tip.rows}}" wx:key="text">
+                    <view class="md-tip-dot" style="background: {{item.color}};"></view>
+                    <text>{{item.text}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="md-yaxis right" style="height: {{plotH}}rpx;"><text wx:for="{{yRight}}" wx:key="*this">{{item}}</text></view>
+    </view>
+
+    <view class="md-xaxis"><text wx:for="{{xLabels}}" wx:key="*this">{{item}}</text></view>
+
+    <view class="md-slider">
+        <view class="md-slider-track">
+            <view class="md-slider-fill"></view>
+            <view class="md-slider-handle left"></view>
+            <view class="md-slider-handle right"></view>
+        </view>
+    </view>
+</view>

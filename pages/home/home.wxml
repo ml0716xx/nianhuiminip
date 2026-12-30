@@ -1,0 +1,81 @@
+<view class="home-page">
+    <view class="nav" style="padding-top: {{statusBarHeight}}px;">
+        <view class="nav-row">
+            <image class="brand" src="/assets/images/home-brand.png" mode="heightFix" />
+            <view class="bell" bindtap="openNotification">
+                <view class="bell-icon"></view>
+                <view class="bell-dot"></view>
+            </view>
+        </view>
+    </view>
+
+    <view class="body">
+        <view class="welcome">
+            <text class="welcome-title">欢迎使用天工智云</text>
+            <text class="welcome-sub">请选择要体验的产品模块</text>
+        </view>
+
+        <view class="module-card energy" hover-class="tap-hover" bindtap="goEnergy">
+            <view class="module-glow"></view>
+            <view class="module-head">
+                <text class="module-name">智慧能管</text>
+                <text class="module-tag">基础版</text>
+            </view>
+            <view class="module-body">
+                <view class="module-desc">
+                    <text class="module-kpi-label">今日发电量</text>
+                    <view class="module-kpi-row">
+                        <text class="module-kpi">2682.3</text>
+                        <text class="module-unit">kWh</text>
+                    </view>
+                </view>
+                <view class="module-arrow">
+                    <view class="arrow-icon"></view>
+                </view>
+            </view>
+            <text class="module-foot">发电 · 用能 · 碳排 · 分析 · 设备</text>
+        </view>
+
+        <view class="module-card microgrid" hover-class="tap-hover" bindtap="goMicrogrid">
+            <view class="module-glow"></view>
+            <view class="module-head">
+                <text class="module-name">智能微网</text>
+                <text class="module-tag">标准版</text>
+            </view>
+            <view class="module-body">
+                <view class="module-desc">
+                    <text class="module-kpi-label">今日下网电量</text>
+                    <view class="module-kpi-row">
+                        <text class="module-kpi">1.88</text>
+                        <text class="module-unit">万kWh</text>
+                    </view>
+                </view>
+                <view class="module-arrow">
+                    <view class="arrow-icon"></view>
+                </view>
+            </view>
+            <text class="module-foot">天盈 AI · 策略排程 · 能量全景</text>
+        </view>
+
+        <view class="module-card vpp" hover-class="tap-hover" bindtap="goVpp">
+            <view class="module-glow"></view>
+            <view class="module-head">
+                <text class="module-name">虚拟电厂</text>
+                <text class="module-tag">聚合商</text>
+            </view>
+            <view class="module-body">
+                <view class="module-desc">
+                    <text class="module-kpi-label">聚合容量</text>
+                    <view class="module-kpi-row">
+                        <text class="module-kpi">8.45</text>
+                        <text class="module-unit">MW</text>
+                    </view>
+                </view>
+                <view class="module-arrow">
+                    <view class="arrow-icon"></view>
+                </view>
+            </view>
+            <text class="module-foot">聚合资源 · 市场申报 · 过程监控 · 出清结算</text>
+        </view>
+    </view>
+</view>

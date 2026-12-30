@@ -1,0 +1,270 @@
+<view class="rp-page">
+    <view class="rp-month-bar">
+        <view class="rp-m-arrow" bindtap="prevMonth"><view class="rp-chev left"></view></view>
+        <view class="rp-m-pill">
+            <text>{{month}}</text>
+            <view class="rp-cal"><view class="rp-cal-top"></view><view class="rp-cal-body"></view></view>
+        </view>
+        <view class="rp-m-arrow" bindtap="nextMonth"><view class="rp-chev right"></view></view>
+    </view>
+
+    <!-- 天盈AI运行收益 -->
+    <view class="rp-card">
+        <view class="rp-top-row">
+            <text class="rp-h1">天盈AI运行收益</text>
+            <text class="rp-pill">AI 运行 21 天</text>
+        </view>
+        <view class="rp-big-row">
+            <text class="rp-big">8.45</text>
+            <text class="rp-big-u">万元</text>
+        </view>
+        <view class="rp-kpi2">
+            <view class="rp-kpi2-i">
+                <view class="rp-kpi2-top">
+                    <text class="rp-l">AI提升收益</text>
+                    <text class="rp-delta up">+11.98%</text>
+                </view>
+                <text class="rp-kv">9034.64元</text>
+            </view>
+            <view class="rp-kpi2-i">
+                <view class="rp-kpi2-top">
+                    <text class="rp-l">综合度电成本</text>
+                    <text class="rp-delta down">-0.0267</text>
+                </view>
+                <text class="rp-kv">0.4416元/kWh</text>
+            </view>
+        </view>
+        <view class="rp-share-labels">
+            <text>光伏 49.77%</text>
+            <text>储能 50.23%</text>
+        </view>
+        <view class="rp-share-bar">
+            <view class="rp-share-pv"></view>
+            <view class="rp-share-ess"></view>
+        </view>
+        <view class="rp-share-sub">
+            <text>消纳率 + 入储 + 限电止损</text>
+            <text>利用率 + 充放电量</text>
+        </view>
+    </view>
+
+    <!-- 光伏收益 -->
+    <view class="rp-card">
+        <view class="rp-sec-head">
+            <view class="rp-sec-title">
+                <view class="rp-sec-ic green"><text>伏</text></view>
+                <text>光伏收益</text>
+            </view>
+            <view class="rp-sec-val">
+                <text class="rp-sec-tag">总收益</text>
+                <view class="rp-sec-v"><text class="rp-sec-n">4.2</text><text class="rp-sec-u">万元</text></view>
+            </view>
+        </view>
+
+        <view class="rp-subcard">
+            <view class="rp-sub-left">
+                <text class="rp-l">光伏消纳率</text>
+                <text class="rp-sub-big">88.39%</text>
+            </view>
+            <view class="rp-sub-right">
+                <text class="rp-delta down big">-4.76%</text>
+                <text class="rp-base">基准 93.15%</text>
+            </view>
+        </view>
+
+        <view class="rp-grid3">
+            <view class="rp-cell" wx:for="{{pvCells}}" wx:key="label">
+                <text class="rp-cell-l">{{item.label}}</text>
+                <view class="rp-cell-v"><text class="rp-cell-n">{{item.value}}</text><text class="rp-cell-u">{{item.unit}}</text></view>
+                <text class="rp-delta {{item.dir}}">{{item.delta}}</text>
+                <text class="rp-base">基准 {{item.base}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 储能收益 -->
+    <view class="rp-card">
+        <view class="rp-sec-head">
+            <view class="rp-sec-title">
+                <view class="rp-sec-ic purple"><text>储</text></view>
+                <text>储能收益</text>
+            </view>
+            <view class="rp-sec-val">
+                <text class="rp-sec-tag">总收益</text>
+                <view class="rp-sec-v"><text class="rp-sec-n">4.24</text><text class="rp-sec-u">万元</text></view>
+            </view>
+        </view>
+
+        <view class="rp-subcard">
+            <view class="rp-sub-left">
+                <text class="rp-l">储能利用率</text>
+                <text class="rp-sub-big">3218.23%</text>
+            </view>
+            <view class="rp-sub-right">
+                <text class="rp-delta up big">+1315.04%</text>
+                <text class="rp-base">基准 1903.19%</text>
+            </view>
+        </view>
+
+        <view class="rp-grid2">
+            <view class="rp-cell" wx:for="{{essCells}}" wx:key="label">
+                <view class="rp-cell-top">
+                    <text class="rp-cell-l">{{item.label}}</text>
+                    <text class="rp-delta {{item.dir}}">{{item.delta}}</text>
+                </view>
+                <view class="rp-cell-v"><text class="rp-cell-n">{{item.value}}</text><text class="rp-cell-u">{{item.unit}}</text></view>
+                <text class="rp-base">基准 {{item.base}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 本月运行策略收益统计 -->
+    <view class="rp-card">
+        <text class="rp-chart-title">本月运行策略收益统计</text>
+        <view class="rp-legend">
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #2f7bf6;"></view><text>模拟策略收益</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #5fd0b0;"></view><text>当日实际收益</text></view>
+        </view>
+        <view class="rp-chart">
+            <view class="rp-yaxis">
+                <text>12000</text><text>10000</text><text>8000</text><text>6000</text><text>4000</text><text>2000</text><text>0</text>
+            </view>
+            <view class="rp-plot rp-h220">
+                <view class="rp-gline" style="top: 0rpx;"></view>
+                <view class="rp-gline" style="top: 33rpx;"></view>
+                <view class="rp-gline" style="top: 66rpx;"></view>
+                <view class="rp-gline" style="top: 99rpx;"></view>
+                <view class="rp-gline" style="top: 132rpx;"></view>
+                <view class="rp-gline" style="top: 165rpx;"></view>
+                <view class="rp-gline" style="top: 198rpx;"></view>
+                <view class="rp-gline" style="top: 220rpx;"></view>
+                <view class="rp-bars">
+                    <view class="rp-group {{selRev === index ? 'sel' : ''}}" wx:for="{{revGroups}}" wx:key="day" data-idx="{{index}}" bindtap="tapRev">
+                        <view class="rp-bar" style="height: {{item.hSim}}rpx; background: #2f7bf6;"></view>
+                        <view class="rp-bar" style="height: {{item.hAct}}rpx; background: #5fd0b0;"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="rp-xaxis"><text wx:for="{{days}}" wx:key="*this">{{item}}</text></view>
+        <view class="rp-sel" wx:if="{{revSelText}}"><text>{{revSelText}}</text></view>
+        <view class="rp-tipbar"><text>点按上方柱形图即可锁定显示每日精准收益</text></view>
+        <view class="rp-chart-foot">
+            <text>按住图表左右拖动查看全月 · 点击柱形锁定当日详情</text>
+            <view class="rp-expand"></view>
+        </view>
+    </view>
+
+    <!-- AI策略光伏数据评估 -->
+    <view class="rp-card">
+        <text class="rp-chart-title">AI策略光伏数据评估</text>
+        <view class="rp-legend">
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #0f9d8f;"></view><text>模拟策略消纳率</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #86efc4;"></view><text>当日实际消纳率</text></view>
+        </view>
+        <view class="rp-chart">
+            <view class="rp-yunit"><text>%</text></view>
+            <view class="rp-yaxis">
+                <text>100</text><text>80</text><text>60</text><text>40</text><text>20</text><text>0</text>
+            </view>
+            <view class="rp-plot rp-h200">
+                <view class="rp-gline" style="top: 0rpx;"></view>
+                <view class="rp-gline" style="top: 40rpx;"></view>
+                <view class="rp-gline" style="top: 80rpx;"></view>
+                <view class="rp-gline" style="top: 120rpx;"></view>
+                <view class="rp-gline" style="top: 160rpx;"></view>
+                <view class="rp-gline" style="top: 200rpx;"></view>
+                <view class="rp-bars">
+                    <view class="rp-group {{selPv === index ? 'sel' : ''}}" wx:for="{{pvGroups}}" wx:key="day" data-idx="{{index}}" bindtap="tapPv">
+                        <view class="rp-bar" style="height: {{item.hSim}}rpx; background: #0f9d8f;"></view>
+                        <view class="rp-bar" style="height: {{item.hAct}}rpx; background: #86efc4;"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="rp-xaxis"><text wx:for="{{days}}" wx:key="*this">{{item}}</text></view>
+        <view class="rp-sel" wx:if="{{pvSelText}}"><text>{{pvSelText}}</text></view>
+        <view class="rp-tipbar"><text>点按上方柱形图即可锁定显示每日精准收益</text></view>
+        <view class="rp-chart-foot">
+            <text>按住图表左右拖动查看全月 · 点击柱形锁定当日详情</text>
+            <view class="rp-expand"></view>
+        </view>
+    </view>
+
+    <!-- 本月运行策略储能充放电统计 -->
+    <view class="rp-card">
+        <text class="rp-chart-title">本月运行策略储能充放电统计</text>
+        <view class="rp-legend wrap">
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #2f7bf6;"></view><text>模拟策略放电</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #5b5bf0;"></view><text>当日实际放电</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #17c4e8;"></view><text>模拟策略充电</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #b95ef2;"></view><text>当日实际充电</text></view>
+        </view>
+        <view class="rp-ess-head">
+            <text class="rp-ess-unit">kWh</text>
+        </view>
+        <view class="rp-ess-chart">
+            <view class="rp-yaxis">
+                <text>6000</text><text>4000</text><text>2000</text><text>0</text><text>2000</text><text>4000</text><text>6000</text>
+            </view>
+            <view class="rp-ess-plot">
+                <view class="rp-gline" style="top: 0rpx;"></view>
+                <view class="rp-gline" style="top: 50rpx;"></view>
+                <view class="rp-gline" style="top: 100rpx;"></view>
+                <view class="rp-ess-zero" style="top: 150rpx;"></view>
+                <view class="rp-gline" style="top: 200rpx;"></view>
+                <view class="rp-gline" style="top: 250rpx;"></view>
+                <view class="rp-gline" style="top: 300rpx;"></view>
+                <view class="rp-ess-group {{selEss === index ? 'sel' : ''}}" wx:for="{{essGroups}}" wx:key="day" style="left: {{item.left}}rpx;" data-idx="{{index}}" bindtap="tapEss">
+                    <view class="rp-ess-bar" style="height: {{item.hSimDis}}rpx; bottom: 150rpx; left: 10rpx; background: #2f7bf6;"></view>
+                    <view class="rp-ess-bar" style="height: {{item.hActDis}}rpx; bottom: 150rpx; left: 32rpx; background: #5b5bf0;"></view>
+                    <view class="rp-ess-bar" style="height: {{item.hSimChg}}rpx; top: 150rpx; left: 10rpx; background: #17c4e8;"></view>
+                    <view class="rp-ess-bar" style="height: {{item.hActChg}}rpx; top: 150rpx; left: 32rpx; background: #b95ef2;"></view>
+                </view>
+            </view>
+        </view>
+        <view class="rp-xaxis"><text wx:for="{{days}}" wx:key="*this">{{item}}</text></view>
+        <view class="rp-sel" wx:if="{{essSelText}}"><text>{{essSelText}}</text></view>
+        <view class="rp-tipbar"><text>点按上方柱形图即可锁定显示每日精准收益</text></view>
+        <view class="rp-chart-foot">
+            <text>按住图表左右拖动查看全月 · 点击柱形锁定当日详情</text>
+            <view class="rp-expand"></view>
+        </view>
+    </view>
+
+    <!-- 每日储能充放均价与套利 -->
+    <view class="rp-card">
+        <text class="rp-chart-title">每日储能充放均价与套利</text>
+        <view class="rp-legend wrap">
+            <view class="rp-lg"><view class="rp-lg-dot" style="background: #f59e0b;"></view><text>实际充放价差</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot round" style="background: #e879f9;"></view><text>充电成本</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot round" style="background: #f472b6;"></view><text>模拟充电成本</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot round" style="background: #8b5cf6;"></view><text>当日平均放电电价</text></view>
+            <view class="rp-lg"><view class="rp-lg-dot round" style="background: #22d3ee;"></view><text>模拟放电电价</text></view>
+        </view>
+        <view class="rp-price-unit"><text>元/kWh</text></view>
+        <view class="rp-price-chart">
+            <view class="rp-yaxis">
+                <text>2</text><text>1.50</text><text>1</text><text>0.50</text><text>0</text>
+            </view>
+            <view class="rp-price-plot">
+                <view class="rp-gline" style="top: 0rpx;"></view>
+                <view class="rp-gline" style="top: 65rpx;"></view>
+                <view class="rp-gline" style="top: 130rpx;"></view>
+                <view class="rp-gline" style="top: 195rpx;"></view>
+                <view class="rp-gline" style="top: 260rpx;"></view>
+                <view class="rp-price-bar" wx:for="{{priceBars}}" wx:key="index" style="left: {{item.left}}rpx; height: {{item.h}}rpx;"></view>
+                <view wx:for="{{priceLines}}" wx:for-item="ln" wx:key="name">
+                    <view class="rp-line" wx:for="{{ln.segments}}" wx:for-item="seg" wx:key="index" style="left: {{seg.left}}rpx; top: {{seg.top}}rpx; width: {{seg.width}}rpx; transform: rotate({{seg.deg}}deg); background: {{ln.color}};"></view>
+                    <view class="rp-line-dot" wx:for="{{ln.dots}}" wx:for-item="dot" wx:key="index" style="left: {{dot.left}}rpx; top: {{dot.top}}rpx; border-color: {{ln.color}};"></view>
+                </view>
+            </view>
+        </view>
+        <view class="rp-xaxis"><text wx:for="{{days}}" wx:key="*this">{{item}}</text></view>
+        <view class="rp-tipbar"><text>点按上方柱形图即可锁定显示每日精准收益</text></view>
+        <view class="rp-chart-foot">
+            <text>按住图表左右拖动查看全月 · 点击柱形锁定当日详情</text>
+            <view class="rp-expand"></view>
+        </view>
+    </view>
+</view>

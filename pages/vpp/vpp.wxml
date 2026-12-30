@@ -1,0 +1,326 @@
+<view class="vpp-page">
+    <view class="vpp-header" style="padding-top: {{statusBarHeight}}px;">
+        <view class="vpp-nav">
+            <view class="vpp-nav-left">
+                <view class="vpp-back" bindtap="goBack"><view class="vpp-back-icon"></view></view>
+                <text class="vpp-nav-title">虚拟电厂</text>
+            </view>
+            <view class="vpp-nav-right">
+                <view class="vpp-bell" bindtap="openNotifications">
+                    <view class="vpp-bell-icon"></view>
+                    <view class="vpp-bell-dot" wx:if="{{!noticeRead}}"></view>
+                </view>
+            </view>
+        </view>
+        <view class="vpp-bar">
+            <view class="vpp-org" data-type="org" bindtap="openDialog"><text class="vpp-org-name">{{enterpriseDisplay}}</text><text class="vpp-sel-chev"></text></view>
+            <view class="vpp-contract signed">
+                <view class="vpp-pill-dot"></view><text>代理协议已签署</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="vpp-tabs">
+        <view class="vpp-tab {{activeTab === item.key ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="switchTab">
+            <text>{{item.label}}</text>
+        </view>
+    </view>
+
+    <view class="vpp-body">
+        <!-- 聚合资源 -->
+        <block wx:if="{{activeTab === 'resource'}}">
+            <view class="vpp-kpi-row">
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><view class="kpi-ico grid"></view><text>聚合资源</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n">{{resourceCount}}</text><text class="vpp-kpi-u">个</text></view>
+                </view>
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><view class="kpi-ico bolt"></view><text>聚合容量</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n">{{totalCapacity}}</text><text class="vpp-kpi-u">MW</text></view>
+                </view>
+            </view>
+
+            <view class="vpp-card">
+                <view class="vpp-card-head">
+                    <view class="vpp-card-title"><text class="eg-ico">聚</text><text>资源台账</text></view>
+                    <view class="vpp-btn" data-type="add" bindtap="openDialog"><text>+ 新增资源</text></view>
+                </view>
+
+                <scroll-view class="vpp-filter-scroll" scroll-x>
+                    <view class="vpp-filters">
+                        <view class="vpp-filter {{resourceFilter === item ? 'on' : ''}}" wx:for="{{resourceTypes}}" wx:key="*this" data-filter="{{item}}" bindtap="pickResourceFilter"><text>{{item}}{{item === '全部' ? ' (' + resourceCount + ')' : ''}}</text></view>
+                    </view>
+                </scroll-view>
+
+                <view class="vpp-res-list">
+                    <view class="vpp-res" wx:for="{{filteredResources}}" wx:key="id" data-type="resource" data-id="{{item.id}}" bindtap="openDialog">
+                        <view class="vpp-res-ico {{item.tone}}"><text>{{item.icon}}</text></view>
+                        <view class="vpp-res-main">
+                            <text class="vpp-res-name">{{item.name}}</text>
+                            <text class="vpp-res-st">{{item.site}}</text>
+                        </view>
+                        <text class="vpp-res-cap">{{item.capText}}</text>
+                        <view class="vpp-pill {{item.online ? 'on' : 'off'}}"><view class="vpp-pill-dot"></view><text>{{item.online ? '在线' : '离线'}}</text></view>
+                        <text class="vpp-arrow">›</text>
+                    </view>
+                </view>
+            </view>
+        </block>
+
+        <!-- 市场申报 / 出清明细 -->
+        <block wx:if="{{activeTab === 'market'}}">
+            <view class="vpp-kpi-row three">
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>申报容量</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{marketDeclared}}</text><text class="vpp-kpi-u">MWh</text></view>
+                </view>
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>出清容量</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{marketCleared}}</text><text class="vpp-kpi-u">MWh</text></view>
+                </view>
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>出清收益</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{marketRevenue}}</text><text class="vpp-kpi-u">元</text></view>
+                </view>
+            </view>
+
+            <view class="vpp-card">
+                <view class="vpp-card-head">
+                    <view class="vpp-card-title"><text class="eg-ico">申</text><text>出清明细</text></view>
+                    <view class="vpp-dl" bindtap="downloadExcel"><view class="vpp-dl-ico"></view></view>
+                </view>
+
+                <view class="vpp-sel-row">
+                    <view class="vpp-sel"><picker mode="selector" range="{{marketTypes}}" value="{{marketTypeIdx}}" bindchange="pickMarketType"><text>{{marketTypes[marketTypeIdx]}}</text></picker><text class="vpp-sel-chev"></text></view>
+                    <view class="vpp-sel"><picker mode="selector" range="{{marketDates}}" value="{{marketDateIdx}}" bindchange="pickMarketDate"><text>{{marketDate}}</text></picker><text class="vpp-sel-chev"></text></view>
+                </view>
+                <text class="vpp-result-tip">{{marketCount}} 条结果{{marketCount > 0 ? ' · 出清率 ' + marketRate + '%' : ''}}</text>
+
+                <scroll-view class="vpp-table-scroll" scroll-x>
+                    <view class="vpp-table">
+                        <view class="vpp-tr th">
+                            <text class="vpp-td c-market">市场类型</text><text class="vpp-td c-slot">时段</text>
+                            <view class="vpp-td num c-cap"><text>申报容量</text><text class="vpp-unit">(MW)</text></view>
+                            <view class="vpp-td num c-cap"><text>出清容量</text><text class="vpp-unit">(MW)</text></view>
+                            <view class="vpp-td num c-price"><text>出清价格</text><text class="vpp-unit">(元/MWh)</text></view>
+                            <text class="vpp-td c-status">出清状态</text>
+                        </view>
+                        <view class="vpp-tr" wx:for="{{marketRows}}" wx:key="index">
+                            <text class="vpp-td c-market">{{item.market}}</text><text class="vpp-td c-slot">{{item.slot}}</text>
+                            <text class="vpp-td num c-cap">{{item.declared}}</text><text class="vpp-td num c-cap">{{item.cleared}}</text>
+                            <text class="vpp-td num c-price">{{item.price}}</text>
+                            <view class="vpp-td c-status"><view class="vpp-pill {{item.status === '全额出清' ? 'on' : item.status === '部分出清' ? 'warn' : 'off'}}"><view class="vpp-pill-dot"></view><text>{{item.status}}</text></view></view>
+                        </view>
+                    </view>
+                </scroll-view>
+                <text class="vpp-empty" wx:if="{{marketCount === 0}}">该日期暂无出清结果</text>
+            </view>
+        </block>
+
+        <!-- 过程监控 -->
+        <block wx:if="{{activeTab === 'monitor'}}">
+            <view class="vpp-kpi-row three" wx:if="{{monitor.valid}}">
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>{{monitor.powerLabel}}</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{monitor.power}}</text><text class="vpp-kpi-u">MW</text></view>
+                </view>
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>光伏出力</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{monitor.pv}}</text><text class="vpp-kpi-u">MW</text></view>
+                </view>
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>储能 SOC</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{monitor.soc}}</text><text class="vpp-kpi-u">%</text></view>
+                </view>
+            </view>
+
+            <view class="vpp-card">
+                <view class="vpp-card-head">
+                    <view class="vpp-card-title"><text class="eg-ico">曲</text><text>调节执行曲线</text></view>
+                    <view class="vpp-pill on" wx:if="{{monitor.valid}}"><view class="vpp-pill-dot"></view><text>响应达成率 {{monitor.rate}}%</text></view>
+                </view>
+
+                <view class="vpp-sel-row">
+                    <view class="vpp-sel"><picker mode="selector" range="{{marketDates}}" value="{{monitorDateIdx}}" bindchange="pickMonitorDate"><text>{{monitorDate}}</text></picker><text class="vpp-sel-chev"></text></view>
+                    <view class="vpp-sel"><picker mode="selector" range="{{monitorTypes}}" value="{{monitorMarketIdx}}" bindchange="pickMonitorMarket"><text>{{monitorTypes[monitorMarketIdx]}}</text></picker><text class="vpp-sel-chev"></text></view>
+                </view>
+
+                <block wx:if="{{monitor.valid}}">
+                    <view class="vpp-legend">
+                        <text class="vpp-unit">单位：MW</text>
+                        <view class="vpp-lg"><view class="vpp-lg-line dash"></view><text>调节目标</text></view>
+                        <view class="vpp-lg"><view class="vpp-lg-line solid"></view><text>实际调节</text></view>
+                    </view>
+
+                    <view class="vpp-chart">
+                        <view class="vpp-yaxis"><text>{{monitor.yMax}}</text><text>{{monitor.yMax / 2}}</text><text>0</text></view>
+                        <view class="vpp-plot">
+                            <view class="vpp-gridline" style="top: 0%;"></view>
+                            <view class="vpp-gridline" style="top: 50%;"></view>
+                            <view class="vpp-gridline" style="top: 100%;"></view>
+                            <view class="vpp-area">
+                                <view class="vpp-area-col" wx:for="{{monitor.actualArea}}" wx:key="index" style="height: {{item}}%;"></view>
+                            </view>
+                            <view class="vpp-line target" wx:for="{{monitor.targetLine}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                            <view class="vpp-line actual" wx:for="{{monitor.actualLine}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                        </view>
+                    </view>
+                    <view class="vpp-xaxis"><text wx:for="{{monitor.labels}}" wx:key="*this">{{item}}</text></view>
+
+                    <view class="vpp-warn">
+                        <text class="vpp-warn-tag">偏差预警</text>
+                        <text class="vpp-warn-txt">{{monitor.warn}}</text>
+                    </view>
+                </block>
+                <text class="vpp-empty" wx:else>请选择近 7 天内的日期查看监控数据。</text>
+            </view>
+
+            <view class="vpp-card" wx:if="{{monitor.valid}}">
+                <view class="vpp-card-head">
+                    <view class="vpp-card-title"><text class="eg-ico">设</text><text>设备在线状态</text></view>
+                    <text class="vpp-sub">{{monitor.onlineCount}} 项在线 · {{monitor.offlineCount}} 项离线</text>
+                </view>
+                <view class="vpp-online-row" wx:for="{{monitor.devices}}" wx:key="id" data-type="resource" data-id="{{item.id}}" bindtap="openDialog">
+                    <view class="vpp-res-ico small {{item.tone}}"><text>{{item.icon}}</text></view>
+                    <text class="vpp-online-name">{{item.name}}</text>
+                    <view class="vpp-pill {{item.online ? 'on' : 'off'}}"><view class="vpp-pill-dot"></view><text>{{item.online ? '在线' : '离线'}}</text></view>
+                </view>
+            </view>
+        </block>
+
+        <!-- 出清结算 -->
+        <block wx:if="{{activeTab === 'settle'}}">
+            <view class="vpp-card">
+                <view class="vpp-sel-row">
+                    <view class="vpp-sel"><picker mode="selector" range="{{settleDates}}" value="{{settleDateIdx}}" bindchange="pickSettleDate"><text>{{settleDate}}</text></picker><text class="vpp-sel-chev"></text></view>
+                    <view class="vpp-sel"><picker mode="selector" range="{{settleTypes}}" value="{{settleMarketIdx}}" bindchange="pickSettleMarket"><text>{{settleTypes[settleMarketIdx]}}</text></picker><text class="vpp-sel-chev"></text></view>
+                </view>
+            </view>
+
+            <view class="vpp-warn" wx:if="{{settle.isForecast}}">
+                <text class="vpp-warn-txt">今日收益为预测值，最终金额以实际结算为准。</text>
+            </view>
+
+            <view class="vpp-kpi-row three">
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>{{settle.incomeLabel}}</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{settle.incomeText}}</text><text class="vpp-kpi-u">元</text></view>
+                </view>
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>响应补偿</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{settle.compensationText}}</text><text class="vpp-kpi-u">元</text></view>
+                </view>
+                <view class="vpp-kpi-card">
+                    <view class="vpp-kpi-label"><text>考核扣款</text></view>
+                    <view class="vpp-kpi-val"><text class="vpp-kpi-n sm">{{settle.deductionText}}</text><text class="vpp-kpi-u">元</text></view>
+                </view>
+            </view>
+
+            <view class="vpp-card">
+                <view class="vpp-card-head">
+                    <view class="vpp-card-title"><text class="eg-ico">基</text><text>基线对比</text></view>
+                </view>
+                <view class="vpp-legend">
+                    <text class="vpp-unit">单位：MW</text>
+                    <view class="vpp-lg"><view class="vpp-lg-line dash"></view><text>参考基线</text></view>
+                    <view class="vpp-lg"><view class="vpp-lg-line solid"></view><text>{{settle.curveActualLabel}}</text></view>
+                </view>
+                <view class="vpp-chart">
+                    <view class="vpp-yaxis"><text>{{settle.yMax}}</text><text>{{settle.yMax / 2}}</text><text>0</text></view>
+                    <view class="vpp-plot">
+                        <view class="vpp-gridline" style="top: 0%;"></view>
+                        <view class="vpp-gridline" style="top: 50%;"></view>
+                        <view class="vpp-gridline" style="top: 100%;"></view>
+                        <view class="vpp-area blue">
+                            <view class="vpp-area-col" wx:for="{{settle.actualArea}}" wx:key="index" style="height: {{item}}%;"></view>
+                        </view>
+                        <view class="vpp-line target" wx:for="{{settle.targetLine}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                        <view class="vpp-line actual" wx:for="{{settle.actualLine}}" wx:key="index" style="left: {{item.l}}; top: {{item.t}}; width: {{item.w}}; transform: translate(-50%, -50%) rotate({{item.r}});"></view>
+                    </view>
+                </view>
+                <view class="vpp-xaxis"><text wx:for="{{settle.labels}}" wx:key="*this">{{item}}</text></view>
+                <text class="vpp-chart-note">{{settle.avgText}}</text>
+            </view>
+
+            <view class="vpp-card">
+                <view class="vpp-card-head">
+                    <view class="vpp-card-title"><text class="eg-ico">账</text><text>收益账单</text></view>
+                    <view class="vpp-pill {{settle.isForecast ? 'warn' : 'on'}}"><view class="vpp-pill-dot"></view><text>{{settle.billBadge}}</text></view>
+                </view>
+                <text class="vpp-sub">响应补偿与分成明细</text>
+                <view class="vpp-bill-row"><text>补偿标准</text><text class="vpp-bill-v">¥{{settle.rateText}} / MWh</text></view>
+                <view class="vpp-bill-row"><text>响应补偿</text><text class="vpp-bill-v">¥{{settle.compensationText}}</text></view>
+                <view class="vpp-bill-row"><text>考核扣款</text><text class="vpp-bill-v">−¥{{settle.deductionText}}</text></view>
+                <view class="vpp-bill-row"><text>企业 / 平台分成</text><text class="vpp-bill-v">{{settle.shareText}}</text></view>
+                <view class="vpp-bill-row total"><text>{{settle.billTotalLabel}}</text><text class="vpp-bill-v">¥{{settle.incomeText}}</text></view>
+                <view class="vpp-bill-btn" bindtap="downloadBill"><text>下载账单</text></view>
+            </view>
+        </block>
+    </view>
+
+    <!-- 弹层 -->
+    <view class="vpp-mask" wx:if="{{dialog}}" bindtap="closeDialog">
+        <view class="vpp-modal" catchtap="noop">
+            <view class="vpp-modal-head">
+                <text class="vpp-modal-title">
+                    {{dialog.type === 'add' ? '新增资源' :
+                      dialog.type === 'org' ? '当前企业' :
+                      dialog.type === 'notifications' ? '消息中心' :
+                      dialog.type === 'offer' ? '可调能力申报' : '资源详情'}}
+                </text>
+                <view class="vpp-modal-close" bindtap="closeDialog"><text>×</text></view>
+            </view>
+
+            <!-- 新增资源 -->
+            <view class="vpp-form" wx:if="{{dialog.type === 'add'}}">
+                <text class="vpp-field-l">资源名称</text>
+                <input class="vpp-input" placeholder="例如：南区屋顶光伏" maxlength="40" value="{{addName}}" data-k="Name" bindinput="onAddInput" />
+                <text class="vpp-field-l">资源类型</text>
+                <picker mode="selector" range="{{addTypes}}" value="{{addKindIdx}}" bindchange="onAddKind">
+                    <view class="vpp-input picker">{{addTypes[addKindIdx]}}</view>
+                </picker>
+                <text class="vpp-field-l">所属站点</text>
+                <input class="vpp-input" placeholder="例如：滨江产业园 · 南区" maxlength="50" value="{{addSite}}" data-k="Site" bindinput="onAddInput" />
+                <text class="vpp-field-l">可调容量（MW）</text>
+                <input class="vpp-input" type="digit" placeholder="0.00" value="{{addCapacity}}" data-k="Capacity" bindinput="onAddInput" />
+                <view class="vpp-primary" bindtap="saveAddResource"><text>保存建档</text></view>
+            </view>
+
+            <!-- 当前企业 -->
+            <view class="vpp-form" wx:if="{{dialog.type === 'org'}}">
+                <view class="vpp-pill on self"><view class="vpp-pill-dot"></view><text>已认证</text></view>
+                <text class="vpp-modal-desc">当前为已认证的演示企业。修改名称不会发起真实资质审核。</text>
+                <text class="vpp-field-l">企业名称</text>
+                <input class="vpp-input" maxlength="36" value="{{orgName}}" bindinput="onOrgInput" />
+                <view class="vpp-primary" bindtap="saveOrg"><text>保存企业信息</text></view>
+            </view>
+
+            <!-- 消息中心 -->
+            <view class="vpp-form" wx:if="{{dialog.type === 'notifications'}}">
+                <view class="vpp-notice"><text>收到新邀约：园区晚高峰削峰响应 · 明天 17:00–19:00</text></view>
+                <view class="vpp-primary" data-index="0" bindtap="goOffer"><text>查看邀约</text></view>
+            </view>
+
+            <!-- 资源详情 -->
+            <view class="vpp-form" wx:if="{{dialog.type === 'resource' && dialogResource}}">
+                <view class="vpp-detail-row"><text>资源编号</text><text class="vpp-detail-v">{{dialogResource.id}}</text></view>
+                <view class="vpp-detail-row"><text>所属站点</text><text class="vpp-detail-v">{{dialogResource.site}}</text></view>
+                <view class="vpp-detail-row"><text>资源类型</text><text class="vpp-detail-v">{{dialogResource.kind}}</text></view>
+                <view class="vpp-detail-row"><text>可调容量</text><text class="vpp-detail-v">{{dialogResource.capText}}</text></view>
+                <view class="vpp-detail-row"><text>接入状态</text><text class="vpp-detail-v">{{dialogResource.online ? '在线' : '离线 / 待接入'}}</text></view>
+            </view>
+
+            <!-- 可调能力申报 -->
+            <view class="vpp-form" wx:if="{{dialog.type === 'offer'}}">
+                <text class="vpp-modal-desc">需求响应 · 明天 17:00–19:00</text>
+                <text class="vpp-modal-desc">补偿标准 ¥850.00 / MWh · 可申报上限 {{offerLimit}} MW</text>
+                <text class="vpp-field-l">可调能力（MW）</text>
+                <input class="vpp-input" type="digit" value="{{offerCap}}" bindinput="onOfferInput" />
+                <view class="vpp-estimate"><text>预计补偿 ¥{{offerEstimate}}</text></view>
+                <view class="vpp-primary" bindtap="confirmOffer"><text>确认申报</text></view>
+            </view>
+        </view>
+    </view>
+
+    <view class="vpp-toast" wx:if="{{toast}}"><text>{{toast}}</text></view>
+</view>

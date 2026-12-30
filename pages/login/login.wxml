@@ -1,0 +1,61 @@
+<view class="login-page">
+    <image class="hero" src="/assets/images/login-hero.jpg" mode="widthFix" />
+
+    <view class="sheet">
+        <view class="field">
+            <text class="field-label">手机号</text>
+            <input class="field-input" type="number" maxlength="11" placeholder="请输入手机号" placeholder-class="ph" value="{{phone}}" bindinput="onPhoneInput" />
+        </view>
+
+        <view class="field">
+            <text class="field-label">验证码</text>
+            <view class="code-row">
+                <input class="field-input code-input" type="number" maxlength="6" placeholder="请输入" placeholder-class="ph" value="{{code}}" bindinput="onCodeInput" />
+                <view class="code-btn {{countdown > 0 ? 'disabled' : ''}}" bindtap="getCode">
+                    <text>{{countdown > 0 ? countdown + 's 后重发' : '获取验证码'}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="agree-row" bindtap="toggleAgree">
+            <view class="checkbox {{agreed ? 'on' : ''}}">
+                <text wx:if="{{agreed}}" class="check-mark">✓</text>
+            </view>
+            <text class="agree-text">阅读并同意</text>
+            <text class="agree-link" catchtap="openAgreement" data-type="user">《用户协议》</text>
+            <text class="agree-text">|</text>
+            <text class="agree-link" catchtap="openAgreement" data-type="privacy">《隐私政策》</text>
+        </view>
+
+        <view class="btn-login {{canLogin ? 'ready' : ''}}" bindtap="login">
+            <text>{{loading ? '登录中...' : '登录'}}</text>
+        </view>
+        <view class="btn-quick" bindtap="quickVerify">
+            <text>手机号快速验证</text>
+        </view>
+
+        <view class="notice">
+            <view class="notice-icon"><text>!</text></view>
+            <text class="notice-text">未注册的手机号验证后自动创建天工智云账号</text>
+        </view>
+    </view>
+
+    <view class="open-card" bindtap="openApply">
+        <view class="open-left">
+            <text class="open-title">还没账户？</text>
+            <text class="open-sub">申请开通，免费体验全功能服务</text>
+        </view>
+        <view class="open-right">
+            <text>立即开通</text>
+            <view class="open-arrow"><text>›</text></view>
+        </view>
+    </view>
+
+    <view class="mask" wx:if="{{agreementShow}}" catchtap="closeAgreement">
+        <view class="dialog" catchtap="noop">
+            <text class="dialog-title">{{agreementTitle}}</text>
+            <text class="dialog-body">{{agreementBody}}</text>
+            <view class="dialog-btn" catchtap="closeAgreement"><text>我知道了</text></view>
+        </view>
+    </view>
+</view>
